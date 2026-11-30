@@ -1,0 +1,8 @@
+---
+import type { Entry } from '../lib/content';
+import type { Lang } from '../lib/site';
+interface Props { entry: Entry; lang: Lang }
+const { entry, lang } = Astro.props;
+const pending = entry.data.draft || entry.data.reviewStatus !== 'approved' || entry.data.placeholder;
+---
+{pending && <p class="sample-notice">{lang === 'zh' ? '本地待审核稿 · 已知信息与待补充内容分别保留。本页不会进入正式构建。' : 'LOCAL REVIEW DRAFT · Known facts and unwritten sections remain distinct. This page is excluded from production builds.'}</p>}

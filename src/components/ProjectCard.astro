@@ -1,0 +1,15 @@
+---
+import ArchiveCover from './ArchiveCover.astro';
+import { routeFor, statusLabel, withBase, type Lang } from '../lib/site';
+import type { Project } from '../lib/content';
+interface Props { project: Project; lang: Lang }
+const { project, lang } = Astro.props;
+---
+<article class="project-card">
+  <a class="art-link" href={routeFor(project.data.lang, 'projects', project.data.slug)} tabindex="-1" aria-hidden="true">{project.data.screenshots[0] ? <img class="project-thumbnail" src={withBase(project.data.screenshots[0].src)} alt="" width={project.data.screenshots[0].width} height={project.data.screenshots[0].height} loading="lazy"/> : <ArchiveCover project={project} lang={lang}/>}</a>
+  <div class="project-meta"><span>{project.data.tags.slice(0, 2).join(' / ')}</span>{(import.meta.env.DEV || project.data.status !== 'unknown') && <span class="status">{statusLabel(project.data.status, lang)}</span>}</div>
+  <h3><a href={routeFor(project.data.lang, 'projects', project.data.slug)}>{project.data.title}</a></h3>
+  <p>{project.data.description}</p>
+  {project.data.placeholder && <span class="sample-label">{lang === 'zh' ? '示例项目 · 待替换' : 'Sample project · replace before publication'}</span>}
+  {(project.data.draft || project.data.reviewStatus !== 'approved') && <span class="sample-label">{lang === 'zh' ? '档案整理中 · 仅本地预览' : 'An archive in progress · local preview'}</span>}
+</article>

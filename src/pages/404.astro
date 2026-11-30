@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { routeFor, withBase } from '../lib/site';
+---
+<Base lang="zh" title="这一页，暂时迷路了" noindex canonicalPath={withBase('404.html')} alternateAvailable={false}><div class="wrap"><section class="not-found"><p class="eyebrow">404 · A PATH NOT YET PLANTED</p><h1>这一页，暂时迷路了。</h1><p>也许路径已经改变，也许这里还没有种下内容。<br/>This path has not been planted yet.</p><a href={routeFor('zh')} class="button">回到花园</a><a href={routeFor('en')} class="text-link ml-6">English home</a></section></div></Base>

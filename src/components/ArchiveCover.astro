@@ -1,0 +1,12 @@
+---
+import type { Project } from '../lib/content';
+import type { Lang } from '../lib/site';
+interface Props { project: Project; lang: Lang }
+const { project, lang } = Astro.props;
+---
+<div class:list={['archive-cover', project.data.tone]} aria-hidden="true">
+  <span class="eyebrow">A PERSONAL PROJECT ARCHIVE</span>
+  <span class="archive-cover-title">{project.data.coverLabel || project.data.title}</span>
+  <span class="archive-cover-mark">✳</span>
+  {import.meta.env.DEV && <span class="archive-cover-caption">{lang === 'zh' ? '影像留白 · 等待真实截图' : 'Room for an actual screenshot'}</span>}
+</div>

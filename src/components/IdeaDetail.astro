@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import { ideaCategories, ideaStageLabel } from '../lib/idea-garden.mjs';
+import { routeFor, type Lang } from '../lib/site';
+import type { Experiment } from '../lib/content';
+import ReviewNote from './ReviewNote.astro';
+import IdeaNotebook from './IdeaNotebook.astro';
+interface Props {idea:Experiment;lang:Lang}
+const {idea,lang}=Astro.props;
+const en=lang==='en';
+const {Content}=await render(idea);
+const categories=ideaCategories.filter(category=>idea.data.categories.includes(category.id as typeof idea.data.categories[number]));
+---
+<article class="detail-wrap idea-detail">
+  <nav class="breadcrumbs" aria-label={en?'Breadcrumbs':'面包屑导航'}><a href={routeFor(lang)}>{en?'Home':'首页'}</a><span aria-hidden="true">/</span><a href={routeFor(lang,'lab')}>Lab</a><span aria-hidden="true">/</span><span>{idea.data.title}</span></nav>
+  <header class="detail-header"><p class="eyebrow">A PAGE FROM THE IDEA GARDEN</p><h1>{idea.data.title}</h1>{idea.data.description&&<p>{idea.data.description}</p>}<div class="detail-meta"><span class="idea-current-stage">{ideaStageLabel(idea.data.stage,lang)}</span>{categories.map(category=><a href={`${routeFor(lang,'lab')}#garden-${category.id}`}>{en?category.en:category.zh}</a>)}</div></header>
+  <ReviewNote entry={idea} lang={lang}/>
+  <IdeaNotebook idea={idea} lang={lang}><Content/></IdeaNotebook>
+</article>

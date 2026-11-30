@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import About from '../components/About.astro';
+import IndexView from '../components/IndexView.astro';
+import IdeaDetail from '../components/IdeaDetail.astro';
+import Detail from '../components/Detail.astro';
+import ProjectArchive from '../components/ProjectArchive.astro';
+import TimelineView from '../components/TimelineView.astro';
+import { labels, routeFor, sections, type Lang, type Section } from '../lib/site';
+import { content, type Entry, type Project, type Experiment } from '../lib/content';
+import { canPublish } from '../lib/publication.mjs';
+import type { GetStaticPaths } from 'astro';
+export const getStaticPaths: GetStaticPaths = async () => {
+  const all = await content();
+  const paths = [];
+  for (const lang of ['zh', 'en'] as const) {
+    for (const section of sections) {
+      const route = [lang === 'en' ? 'en' : '', section === 'home' ? '' : section].filter(Boolean).join('/');
+      paths.push({ params: { route: route || undefined }, props: { lang, section } });
+    }
+  }
+  for (const section of ['projects', 'journal', 'lab', 'timeline'] as const) {
+    for (const entry of all[section]) {
+      const lang = entry.data.lang;
+      const route = [lang === 'en' ? 'en' : '', section, entry.data.slug].filter(Boolean).join('/');
+      paths.push({ params: { route }, props: { lang, section, entry } });
+    }
+  }
+  return paths;
+}
+interface Props { lang: Lang; section: Section; entry?: Entry }
+const { lang, section, entry } = Astro.props;
+const all = await content();
+const other = lang === 'en' ? 'zh' : 'en';
+const translation = entry && section !== 'home' && section !== 'about' ? all[section].find(item => item.data.translationKey === entry.data.translationKey && item.data.lang === other) : undefined;
+const translated = !entry || !!translation;
+const alternate = routeFor(other, section, translation?.data.slug);
+const title = entry?.data.title || (section === 'home' ? undefined : labels[lang][section]);
+---
+<Base lang={lang} section={section} title={title} description={entry?.data.description || undefined} alternate={alternate} alternateAvailable={translated} article={!!entry} noindex={entry ? !canPublish(entry.data) : false}>
+  {entry && section === 'projects' ? <ProjectArchive project={entry as Project} lang={lang} translated={translated}/> : entry && section==='lab' && (entry as Experiment).data.kind==='idea' ? <IdeaDetail idea={entry as Experiment} lang={lang}/> : entry && section !== 'home' && section !== 'about' && section !== 'projects' ? <Detail lang={lang} section={section} entry={entry} translated={translated}/> : section === 'home' ? <Home lang={lang}/> : section === 'about' ? <About lang={lang}/> : section === 'timeline' ? <TimelineView lang={lang}/> : <IndexView lang={lang} section={section}/>}
+</Base>

@@ -1,0 +1,19 @@
+---
+interface Props { kind: 'garden' | 'atlas'; lang?: 'zh' | 'en' }
+const { kind, lang = 'zh' } = Astro.props;
+---
+<div class:list={['project-art', kind]} aria-label={lang === 'zh' ? '项目概念示意图，非真实产品截图' : 'Concept illustration, not an actual product screenshot'} role="img">
+  {kind === 'garden' ? <>
+    <div class="mini-browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>personal field notes</span></div>
+      <div class="mini-page"><div class="mini-nav">field notes. <span>A LITTLE DIGITAL GARDEN</span></div>
+        <div class="mini-heading">Collecting thoughts,<br/><em>growing slowly.</em></div>
+        <div class="mini-rule"></div><div class="mini-columns"><div><span>THE NOTEBOOK</span><b>Small things,<br/>carefully noticed.</b><div class="fake-lines"></div></div><div class="mini-flower">✳<small>always in progress</small></div></div>
+      </div>
+    </div><span class="art-note">a place for things to grow</span>
+  </> : <>
+    <div class="atlas-paper"><span class="atlas-label">THE IDEA ATLAS</span><div class="atlas-diagram"><svg viewBox="0 0 420 200" aria-hidden="true"><g fill="none" stroke="#a597b3" stroke-width="1"><path d="M210 100L86 45M210 100L331 39M210 100L342 151M210 100L100 164"/><circle cx="210" cy="100" r="38"/><circle cx="86" cy="45" r="29"/><circle cx="331" cy="39" r="23"/><circle cx="342" cy="151" r="33"/><circle cx="100" cy="164" r="21"/></g><g fill="#675578" text-anchor="middle" font-family="Newsreader Variable, Georgia" font-style="italic" font-size="17"><text x="210" y="105">a thought</text><text x="86" y="50">read</text><text x="331" y="44">try</text><text x="342" y="156">connect</text><text x="100" y="169">ask</text></g></svg></div><div class="atlas-bottom"><span>Fragments find their way.</span><span>✳</span></div></div>
+    <span class="art-note">an atlas of unfinished ideas</span>
+  </>}
+  <span class="art-caption">{lang === 'zh' ? '概念示意 · 非真实截图' : 'CONCEPT · NOT A REAL SCREENSHOT'}</span>
+</div>

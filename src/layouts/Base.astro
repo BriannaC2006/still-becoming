@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { labels, sections, site, routeFor, withBase, type Lang, type Section } from '../lib/site';
+interface Props { lang: Lang; section?: Section; title?: string; description?: string; alternate?: string; alternateAvailable?: boolean; article?: boolean; noindex?: boolean; canonicalPath?: string }
+const { lang, section = 'home', title, description = lang === 'en' ? 'A personal space for growth, technical exploration, product building, and creative experiments.' : site.description, alternate, alternateAvailable = true, article = false, noindex = false } = Astro.props;
+const en = lang === 'en';
+const canonical = new URL(Astro.props.canonicalPath || Astro.url.pathname, Astro.site);
+const other = en ? 'zh' : 'en';
+const alternatePath = alternate || routeFor(other, section);
+const fullTitle = title ? `${title} · ${site.title} / ${site.englishTitle}` : `${site.title} / ${site.englishTitle}`;
+const configured = Astro.site?.hostname !== 'example.com';
+---
+<!doctype html>
+<html lang={en ? 'en' : 'zh-CN'}>
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#f8f6f0"/>
+    <title>{fullTitle}</title><meta name="description" content={description}/>
+    {(import.meta.env.DEV || noindex || !configured) && <meta name="robots" content="noindex, nofollow"/>}
+    <link rel="canonical" href={canonical}/>
+    {alternateAvailable && <link rel="alternate" hreflang={other === 'zh' ? 'zh-CN' : 'en'} href={new URL(alternatePath, Astro.site)}/>}
+    <link rel="alternate" hreflang={en ? 'en' : 'zh-CN'} href={canonical}/>
+    {section === 'home' && <link rel="alternate" hreflang="x-default" href={new URL(routeFor('zh'), Astro.site)}/>}
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')}/>
+    <link rel="alternate" type="application/rss+xml" title={en ? 'Still becoming · Journal' : '未完 · 手记'} href={withBase(en ? 'en/rss.xml' : 'rss.xml')}/>
+    <meta property="og:title" content={fullTitle}/><meta property="og:description" content={description}/>
+    <meta property="og:type" content={article ? 'article' : 'website'}/><meta property="og:url" content={canonical}/>
+    <meta property="og:locale" content={en ? 'en_US' : 'zh_CN'}/><meta property="og:site_name" content={`${site.title} / ${site.englishTitle}`}/>
+    <meta property="og:image" content={new URL(withBase('og-image.png'), Astro.site)}/>
+    <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="未完 / Still becoming — a personal digital garden"/>
+    <meta name="twitter:card" content="summary"/>
+    <meta name="twitter:image" content={new URL(withBase('og-image.png'), Astro.site)}/>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{en ? 'Skip to content' : '跳至正文'}</a>
+    {import.meta.env.DEV && <div class="preview-strip">{en ? 'LOCAL PREVIEW · Review drafts stay on this device and are excluded from production builds.' : '本地预览 · 待审核稿仅在本机展示，正式构建时自动排除。'}</div>}
+    <header class="site-header wrap">
+      <a href={routeFor(lang)} class="wordmark" aria-label={en ? `${site.englishTitle} home` : `${site.title} 首页`}><span class="wordmark-zh">{site.title}<span class="wordmark-dot">.</span></span><span class="wordmark-en">{site.englishTitle.toUpperCase()}</span></a>
+      <div class="header-right"><nav aria-label={en ? 'Main navigation' : '主导航'} class="desktop-nav">{sections.map(item => <a href={routeFor(lang, item)} aria-current={section === item ? 'page' : undefined}>{en ? item === 'home' ? 'Home' : item[0].toUpperCase() + item.slice(1) : labels.zh[item]}<span>{!en && (item === 'home' ? 'Home' : item[0].toUpperCase() + item.slice(1))}</span></a>)}</nav>
+        <a class="language-link" href={alternatePath} lang={en ? 'zh-CN' : 'en'} aria-label={en ? '切换至中文' : 'Switch to English'}>{en ? '中文' : 'EN'}{!alternateAvailable && <span class="sr-only">{en ? ' index; translation unavailable' : '目录；暂无译文'}</span>}</a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">{en ? 'Menu' : '菜单'}<span class="menu-lines" aria-hidden="true"></span></button>
+      </div>
+    </header>
+    <nav id="mobile-nav" class="mobile-nav wrap" aria-label={en ? 'Mobile navigation' : '移动端导航'} hidden>{sections.map(item => <a href={routeFor(lang, item)} aria-current={section === item ? 'page' : undefined}>{labels[lang][item]}</a>)}</nav>
+    <main id="main"><slot/></main>
+    <footer class="site-footer wrap"><div><a class="footer-title" href={routeFor(lang)}>{site.title}<span>.</span></a><p>{en ? 'A little space for a life in progress.' : '一个慢慢生长的个人空间。'}</p></div><div class="footer-links"><a href={routeFor(lang, 'about')}>{en ? 'About this garden' : '关于这座花园'}</a><a href={withBase(en ? 'en/rss.xml' : 'rss.xml')}>RSS</a><a href="#top" data-back-top>{en ? 'Back to top' : '回到顶部'}</a></div><p class="footer-note">{en ? 'Built with care. Always becoming.' : '认真记录，允许未完。'}<br/><span>Astro · Markdown · A slower web</span></p></footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const menu = document.querySelector<HTMLElement>('#mobile-nav');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        if (menu) menu.hidden = !open;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu && toggle && !menu.hidden) {
+          menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus();
+        }
+      });
+      document.querySelector('[data-back-top]')?.addEventListener('click', event => {
+        event.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        document.querySelector<HTMLAnchorElement>('.skip-link')?.focus({ preventScroll: true });
+      });
+    </script>
+  </body>
+</html>

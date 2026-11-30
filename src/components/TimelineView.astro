@@ -1,0 +1,76 @@
+---
+import { content, inLanguage } from '../lib/content';
+import { timelineItems } from '../lib/timeline.mjs';
+import { preciseDateLabel } from '../lib/dates.mjs';
+import { routeFor, momentLabel, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const all = await content();
+const items = timelineItems(all, lang);
+const dated = items.filter(item => item.when);
+const undated = items.filter(item => !item.when);
+const years = [...new Set(dated.map(item => item.when!.slice(0, 4)))];
+const projects = inLanguage(all.projects, lang);
+---
+<div class="wrap page-content timeline-page" data-timeline-page>
+  <header class="page-header"><p class="eyebrow">DIFFERENT THREADS, ONE UNFOLDING STORY</p><h1>{en ? <>The days<br/>between the projects.</> : <>那些日子，<br/><em>慢慢连成线。</em></>}</h1><p>{en ? 'Projects, writing, decisions, and changes of mind, read together over time. The story continues beyond any single project.' : '项目的起点、写下的手记、重要的选择与成长节点，在时间里彼此照面。一次探索，也可能是另一段故事的开始。'}</p></header>
+  <p class="timeline-intro">{en ? 'Dates keep their original precision. Undated records wait below, without an invented place in the chronology.' : '只按真实提供的时间排列，保留年、月或日的原有精度。没有日期的记录，先安放在时间之外。'}</p>
+  {en && items.length === 0 && all.projects.some(project => project.data.lang === 'zh') && <p class="translation-notice">The current archives are written in Chinese. <a class="text-link" href={routeFor('zh', 'timeline')}>Read the original timeline</a></p>}
+  <form class="timeline-controls" aria-label={en ? 'Explore the timeline' : '浏览时间线'}>
+    <label><span>{en ? 'Thread' : '记录类型'}</span><span class="timeline-select-wrap"><select data-timeline-kind>{['all','project','journal','devlog','milestone','decision','growth'].map(kind => <option value={kind}>{kind === 'all' ? en ? 'All records' : '全部记录' : momentLabel(kind, lang)}</option>)}</select></span></label>
+    <label><span>{en ? 'Project' : '关联项目'}</span><span class="timeline-select-wrap"><select data-timeline-project><option value="">{en ? 'Across all projects' : '所有项目的线索'}</option>{projects.map(project => <option value={project.id}>{project.data.title}</option>)}</select></span></label>
+    <label><span>{en ? 'Read from' : '阅读顺序'}</span><span class="timeline-select-wrap"><select data-timeline-order><option value="asc">{en ? 'The beginning' : '从起点读起'}</option><option value="desc">{en ? 'The most recent' : '从最近读起'}</option></select></span></label>
+  </form>
+  <p class="timeline-count" aria-live="polite" data-timeline-count data-dated-label={en ? 'dated' : '条已有时间'} data-undated-label={en ? 'undated' : '条尚待标注时间'}>{dated.length} {en ? 'dated' : '条已有时间'} · {undated.length} {en ? 'undated' : '条尚待标注时间'}</p>
+  <section class="chronology" aria-label={en ? 'Dated records' : '按时间排列的记录'}>
+    {years.map(year => <section class="timeline-year" data-timeline-year data-year={year}><h2>{year}</h2><ol>{dated.filter(item => item.when!.startsWith(year)).map((item, index) => <li class="timeline-record" data-timeline-record data-order={index} data-kind={item.kind} data-projects={JSON.stringify(item.projects)}><div class="timeline-record-meta"><time datetime={item.when}>{preciseDateLabel(item.when, lang)}</time><span>{momentLabel(item.kind, lang)}</span>{(item.entry.data.draft || item.entry.data.reviewStatus !== 'approved') && <span class="sample-label">{en ? 'Local draft' : '本地待审核'}</span>}</div><h3><a href={routeFor(item.entry.data.lang, item.section, item.entry.data.slug) + (item.anchor ? `#${item.anchor}` : '')}>{item.title || item.entry.data.title}</a></h3><p>{item.description || item.entry.data.description}</p><div class="timeline-project-links">{item.projects.map(id => { const project = all.projects.find(p => p.id === id); return project && item.kind !== 'project' && <a href={routeFor(project.data.lang, 'projects', project.data.slug)}>{project.data.title}</a>; })}</div></li>)}</ol></section>)}
+  </section>
+  <div class="timeline-first-page" data-timeline-empty hidden={dated.length > 0}><span aria-hidden="true">✳</span><div><h2>{en ? 'A timeline begins with a real date.' : '时间线，从一个真实的日期开始。'}</h2><p>{en ? 'There are no dated records in this view yet. A year or month is enough when that is all you know.' : '这一页暂时还没有可排序的记录。不必勉强记起某一天；如果只确定年份或月份，就从那里开始。'}</p></div></div>
+  <section class="undated-records" data-undated-section hidden={undated.length === 0}><header><p class="eyebrow">BEFORE THE DATES FIND THEIR PLACE</p><h2>{en ? 'Outside the chronology, for now.' : '还没标注日期的篇章'}</h2><p>{en ? 'These records exist. Their dates have simply not been written down.' : '这些篇章暂时安放在时间之外。'}</p></header><ul>{undated.map(item => <li data-timeline-record data-undated data-kind={item.kind} data-projects={JSON.stringify(item.projects)}><div><span class="timeline-undated-kind">{momentLabel(item.kind, lang)}</span><h3><a href={routeFor(item.entry.data.lang, item.section, item.entry.data.slug) + (item.anchor ? `#${item.anchor}` : '')}>{item.title || item.entry.data.title}</a></h3></div>{import.meta.env.DEV && <span class="timeline-undated-date">{en ? 'Date to add' : '时间待补充'}</span>}</li>)}</ul></section>
+  <noscript><p class="editorial-note">{en ? 'All records are shown. Filters require JavaScript.' : '当前展示全部记录；筛选功能需要启用 JavaScript。'}</p></noscript>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-timeline-page]');
+  if (root) {
+    const kind = root.querySelector<HTMLSelectElement>('[data-timeline-kind]')!;
+    const project = root.querySelector<HTMLSelectElement>('[data-timeline-project]')!;
+    const order = root.querySelector<HTMLSelectElement>('[data-timeline-order]')!;
+    const records = [...root.querySelectorAll<HTMLElement>('[data-timeline-record]')];
+    const count = root.querySelector<HTMLElement>('[data-timeline-count]')!;
+    const params = new URLSearchParams(location.search);
+    for (const [name, select] of [['kind', kind], ['project', project], ['order', order]] as const) {
+      const value = params.get(name);
+      if (value !== null && [...select.options].some(option => option.value === value)) select.value = value;
+    }
+    function update(sync = true) {
+      let dated = 0, undated = 0;
+      for (const record of records) {
+        const ids = JSON.parse(record.dataset.projects || '[]') as string[];
+        record.hidden = (kind.value !== 'all' && record.dataset.kind !== kind.value) || (!!project.value && !ids.includes(project.value));
+        if (!record.hidden) record.hasAttribute('data-undated') ? undated++ : dated++;
+      }
+      const direction = order.value === 'desc' ? -1 : 1;
+      const groups = [...root!.querySelectorAll<HTMLElement>('[data-timeline-year]')].sort((a, b) => (Number(a.dataset.year) - Number(b.dataset.year)) * direction);
+      for (const group of groups) {
+        group.hidden = !group.querySelector('[data-timeline-record]:not([hidden])');
+        group.parentElement!.append(group);
+        const entries = [...group.querySelectorAll<HTMLElement>('[data-timeline-record]')].sort((a, b) => (Number(a.dataset.order) - Number(b.dataset.order)) * direction);
+        for (const entry of entries) entry.parentElement!.append(entry);
+      }
+      count.textContent = `${dated} ${count.dataset.datedLabel} · ${undated} ${count.dataset.undatedLabel}`;
+      root!.querySelector<HTMLElement>('[data-timeline-empty]')!.hidden = dated > 0;
+      root!.querySelector<HTMLElement>('[data-undated-section]')!.hidden = undated === 0;
+      if (sync) {
+        const url = new URL(location.href);
+        for (const [name, value, fallback] of [['kind', kind.value, 'all'], ['project', project.value, ''], ['order', order.value, 'asc']]) {
+          value === fallback ? url.searchParams.delete(name) : url.searchParams.set(name, value);
+        }
+        history.replaceState(null, '', url);
+      }
+    }
+    [kind, project, order].forEach(select => select.addEventListener('change', () => update()));
+    root.addEventListener('submit', event => event.preventDefault());
+    update(false);
+  }
+</script>

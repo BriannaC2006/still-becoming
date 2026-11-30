@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import { type Project } from '../lib/content';
+import { preciseDateLabel } from '../lib/dates.mjs';
+import { routeFor, statusLabel, type Lang } from '../lib/site';
+import ProjectStory from './ProjectStory.astro';
+import ReviewNote from './ReviewNote.astro';
+interface Props { project: Project; lang: Lang; translated: boolean }
+const { project, lang } = Astro.props;
+const en = lang === 'en';
+const { Content } = await render(project);
+---
+<article class="detail-wrap project-archive">
+  <nav class="breadcrumbs" aria-label={en ? 'Breadcrumbs' : '面包屑导航'}><a href={routeFor(lang)}>{en ? 'Home' : '首页'}</a><span aria-hidden="true">/</span><a href={routeFor(lang, 'projects')}>{en ? 'Projects' : '项目'}</a><span aria-hidden="true">/</span><span>{project.data.title}</span></nav>
+  <header class="detail-header"><p class="eyebrow">A PROJECT, AND THE STORY AROUND IT</p><h1>{project.data.title}</h1><p>{project.data.description}</p><div class="detail-meta">{project.data.started && <span>{en ? 'Began' : '开始于'} · {preciseDateLabel(project.data.started, lang)}</span>}{project.data.status !== 'unknown' && <span>{statusLabel(project.data.status, lang)}</span>}{project.data.tags.map(tag => <span>#{tag}</span>)}</div></header>
+  <ReviewNote entry={project} lang={lang}/>
+  <ProjectStory project={project} lang={lang}><Content/></ProjectStory>
+</article>

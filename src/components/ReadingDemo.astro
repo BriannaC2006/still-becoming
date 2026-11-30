@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<div class="type-demo" data-type-demo>
+  <span class="demo-label">{en ? 'AN INTERACTIVE TYPE STUDY · SAMPLE' : '交互式排版实验 · 示例'}</span>
+  <p class="demo-text" style="font-size: 28px" data-demo-text>{en ? 'Leave a little space for the things still becoming.' : '留一点空白，给正在生长的事物。'}</p>
+  <div class="demo-controls"><button type="button" data-font="serif" aria-pressed="true">{en ? 'Serif' : '宋体'}</button><button type="button" data-font="sans" aria-pressed="false">{en ? 'Sans' : '黑体'}</button><label>{en ? 'Size' : '字号'} <input type="range" min="20" max="40" value="28" data-font-size aria-label={en ? 'Text size' : '文字大小'}/></label><output data-size-output>28px</output></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-type-demo]').forEach(demo => {
+    const text = demo.querySelector<HTMLElement>('[data-demo-text]');
+    const range = demo.querySelector<HTMLInputElement>('[data-font-size]');
+    const output = demo.querySelector<HTMLOutputElement>('[data-size-output]');
+    demo.querySelectorAll<HTMLButtonElement>('[data-font]').forEach(button => button.addEventListener('click', () => {
+      if (text) text.style.fontFamily = button.dataset.font === 'serif' ? 'var(--serif)' : 'var(--sans)';
+      demo.querySelectorAll('[data-font]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    }));
+    range?.addEventListener('input', () => { if (text) text.style.fontSize = `${range.value}px`; if (output) output.value = `${range.value}px`; });
+  });
+</script>

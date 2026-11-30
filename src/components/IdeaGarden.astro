@@ -1,0 +1,25 @@
+---
+import { ideaCategories, ideaStageLabel } from '../lib/idea-garden.mjs';
+import { routeFor, type Lang } from '../lib/site';
+import type { Experiment } from '../lib/content';
+interface Props {ideas:Experiment[];lang:Lang}
+const {ideas,lang}=Astro.props;
+const en=lang==='en';
+const ordered=[...ideas].sort((a,b)=>a.data.order-b.data.order||a.id.localeCompare(b.id));
+const categories=[...ideaCategories,{id:'uncategorized',zh:'尚未归类的念头',en:'Unsorted possibilities',note:'ROOM BETWEEN THE PAGES'}];
+const groups=categories.map(category=>({...category,ideas:ordered.filter(idea=>category.id==='uncategorized'?!idea.data.categories.length:idea.data.categories.includes(category.id as typeof idea.data.categories[number]))})).filter(group=>group.ideas.length);
+---
+<section class="idea-garden" aria-labelledby="idea-garden-title">
+  <header class="garden-heading"><div><p class="eyebrow">IDEA GARDEN</p><h2 id="idea-garden-title">{en ? 'A garden of possibilities.' : '灵感花园。'}</h2></div><p>{en ? 'A place to keep an idea, without asking it to become a plan.' : '有些念头先留下名字，\n不急着成为一个计划。'}</p><span class="garden-flower" aria-hidden="true">✳</span></header>
+  {import.meta.env.DEV && <p class="garden-review-note">{en?'Local review drafts · Categories are provisional; names stay as originally written.':'本地待审核稿 · 保留原始名称，分类为初步整理，可随构想调整。'}</p>}
+  {groups.length ? <>
+    <nav class="garden-contents" aria-label={en?'Idea categories':'灵感分类'}>{groups.map(group=><a href={`#garden-${group.id}`}>{en?group.en:group.zh}</a>)}</nav>
+    {groups.map(group=><section class="garden-chapter" id={`garden-${group.id}`} aria-labelledby={`garden-title-${group.id}`}>
+      <header><p class="eyebrow">{group.note}</p><h3 id={`garden-title-${group.id}`}>{en?group.en:group.zh}</h3></header>
+      <ul class="garden-leaves">{group.ideas.map(idea=><li class="garden-leaf">
+        <a class="garden-leaf-link" href={routeFor(idea.data.lang,'lab',idea.data.slug)}><span class="garden-leaf-title">{idea.data.title}</span><span class="garden-leaf-stage">{ideaStageLabel(idea.data.stage,lang)}</span></a>
+        {idea.data.description && <p>{idea.data.description}</p>}
+      </li>)}</ul>
+    </section>)}
+  </> : <p class="garden-empty">{en?'There is room here for the next idea.':'下一粒灵感，也有它的位置。'}</p>}
+</section>

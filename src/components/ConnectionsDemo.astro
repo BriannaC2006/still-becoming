@@ -1,0 +1,9 @@
+---
+import type { Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="connections-demo" role="img" aria-label={lang === 'zh' ? '想法连线示意图：从一个问题连接到阅读、尝试和新的问题。' : 'An idea map connecting a question with reading, trying, and another question.'}>
+  <svg viewBox="0 0 420 212" aria-hidden="true"><g stroke="#a0a88e" fill="none"><path d="M210 106L77 55M210 106L335 50M210 106L323 168M210 106L100 170"/><circle cx="210" cy="106" r="36"/><circle cx="77" cy="55" r="27"/><circle cx="335" cy="50" r="26"/><circle cx="323" cy="168" r="27"/><circle cx="100" cy="170" r="24"/></g><g text-anchor="middle" fill="#657153" font-family="Newsreader Variable,Georgia,serif" font-size="18" font-style="italic"><text x="210" y="112">what if?</text><text x="77" y="61">read</text><text x="335" y="56">try</text><text x="323" y="174">notice</text><text x="100" y="176">ask</text></g></svg>
+  <span class="demo-label">{lang === 'zh' ? '概念示意 · 一个尚未成形的想法' : 'CONCEPT STUDY · A THOUGHT IN PROGRESS'}</span>
+</div>

@@ -1,0 +1,14 @@
+---
+import Botanical from './Botanical.astro';
+import type { Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<div class="wrap page-content"><header class="page-header"><p class="eyebrow">THE PERSON BEHIND THE PAGES</p><h1>{en ? <>A life, <em>still becoming.</em></> : <>关于我，也关于<em>未完</em>。</>}</h1><p>{en ? 'A personal space for growth, technical exploration, product building, creative experiments, and the thoughts in between.' : '这是一处记录个人成长、技术探索、产品开发、创意实验与心路历程的公开个人空间。'}</p></header>
+  <div class="about-layout"><div>{import.meta.env.DEV && <><section><h2>{en ? 'Hello, from this little corner.' : '你好，欢迎来到这个小小的角落。'}</h2><div class="placeholder-block"><span class="sample-label">{en ? 'PERSONAL INTRODUCTION · TO BE WRITTEN' : '个人介绍 · 待亲自填写'}</span><p>{en ? 'Your name, background, and the things you would like a visitor to know belong here. No biography has been assumed.' : '这里留给你的姓名、个人背景，以及你希望来访者了解的事。暂时保持空白，等待真实的自我介绍。'}</p></div></section>
+  <section><h2>{en ? 'Things that draw my attention' : '让好奇心停留的地方'}</h2><div class="placeholder-block"><span class="sample-label">{en ? 'INTERESTS · TO BE WRITTEN' : '兴趣与方向 · 待填写'}</span><p>{en ? 'What are you exploring lately? Which topics do you return to? This space is for your actual interests, with as much or as little detail as feels right.' : '最近在探索什么？哪些话题总会让你反复回到原点？这里留给真正牵引你的兴趣，不必写成一份履历。'}</p></div></section>
+  </>}<section><h2>{en ? 'Why keep a garden?' : '为什么留下一座花园'}</h2><p>{en ? 'This site is intended to make room for the process: what is being built, what is being learned, and what is still uncertain. Its structure is designed to grow over time.' : '这个网站希望为过程留出位置：正在做的事、慢慢学会的东西，以及还没有想清楚的问题。内容可以随着时间生长，也允许被补充和修正。'}</p>{import.meta.env.DEV && <p class="sample-label">{en ? 'Editorial direction based on the site brief; personal philosophy awaits your own words.' : '以上为根据网站需求整理的理念草案；个人理念仍待你亲自表达。'}</p>}</section>
+  {import.meta.env.DEV && <section id="contact"><h2>{en ? 'Leave a door open' : '留一扇交流的门'}</h2><p>{en ? 'Contact details will appear after you choose what to share publicly.' : '联系方式将在你确认公开范围后补充。'}</p><div class="contact-list"><span>Email · {en ? 'to be added' : '待填写'}</span><span>GitHub · {en ? 'to be added' : '待填写'}</span></div></section>}</div>
+  <aside class="about-aside"><Botanical small/><h3>{en ? 'A note on this space' : '关于这个空间'}</h3><ul><li>{en ? 'A notebook for the process' : '一本记录过程的手记'}</li><li>{en ? 'A shelf for projects and questions' : '一架收藏项目与问题的书架'}</li><li>{en ? 'A workbench for small experiments' : '一张允许试错的实验桌'}</li><li>{en ? 'Room to change your mind' : '一处允许改变想法的空间'}</li></ul><p class="sample-label">{en ? 'Still Becoming · a garden with room for the unwritten.' : '未完. / Still Becoming · 为真实记录，也为尚未写下的篇章。'}</p></aside></div>
+</div>

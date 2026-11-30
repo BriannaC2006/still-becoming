@@ -1,0 +1,23 @@
+---
+import type { Post } from '../lib/content';
+import { localWritingContext } from '../lib/local-writing';
+import { preciseDateLabel } from '../lib/dates.mjs';
+import type { Lang } from '../lib/site';
+interface Props {post:Post;lang:Lang}
+const {post,lang}=Astro.props;
+const en=lang==='en';
+const context=import.meta.env.DEV ? await localWritingContext(post) : undefined;
+---
+{context && <section class="writing-context" aria-label={en?'Local writing material':'本地写作素材'}>
+  <p class="eyebrow">{en?'FOR YOUR WRITING · LOCAL ONLY':'留给自己的写作空间 · 仅本地'}</p>
+  <h2>{en?'Questions worth staying with':'值得再想一想的问题'}</h2>
+  <p>{en?'These are prompts, not conclusions. Choose a question and answer it in your own words.':'这些是写作提问，不是对你经历的判断。挑一个有共鸣的问题，用自己的话继续写。'}</p>
+  <ol>{context.questions.map((question:string)=><li>{question}</li>)}</ol>
+  {post.data.format==='devlog' && <p>{en?'To start a separate personal article:':'另建一篇个人文章：'}<code class="writing-command">npm run expand:log -- {post.id} my-article</code></p>}
+  {context.provenance && <details><summary>{en?'Original source and evidence':'原始来源与核实依据'}</summary>
+    {context.origin && <p>{en?'Origin':'来源'} · {context.origin}</p>}
+    {(context.occurred || context.provenance.occurred) && <p>{en?'Occurred':'发生于'} · {preciseDateLabel(context.occurred || context.provenance.occurred,lang)}</p>}
+    <p>{context.provenance.sourceFile}</p>
+    <ul>{context.provenance.evidence.map((item:{kind:string;ref:string})=><li>{item.kind} · {item.ref}</li>)}</ul>
+  </details>}
+</section>}
