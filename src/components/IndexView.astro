@@ -19,7 +19,7 @@ const ideas=localizedIdeas.length?localizedIdeas:all.lab.filter(entry=>entry.dat
 const tags = [...new Set(posts.flatMap(post => post.data.tags))].sort();
 const headings = {
   projects: { eyebrow: 'PROJECTS & POSSIBILITIES', title: en ? 'Things taking shape.' : '让想法，有了形状。', description: en ? 'A shelf for things being built, questions being explored, and the process in between. Every project has a story beyond its finished screen.' : '一些正在构建的事物，一些值得探索的问题。这里收藏完成品，也留住它们慢慢成形的过程。' },
-  journal: { eyebrow: 'THE OPEN NOTEBOOK', title: en ? 'Notes along the way.' : '一路走来，一些记录。', description: en ? 'Journal entries hold personal perspectives; Dev Logs keep the factual trail of building. Read either thread here.' : '个人手记，留给自己的观察与观点；开发日志，保存构建过程中的事实与阶段记录。两条线索，都在这里慢慢展开。' },
+  journal: { eyebrow: 'THE OPEN NOTEBOOK', title: en ? 'Notes along the way.' : '一路走来，一些记录。', description: en ? 'Thoughts, feelings, and little moments from life and making things. Not everything needs an answer or a conclusion.' : '记录一些想法、感受，以及生活和创作中值得留下的片段。不一定有答案，也不一定有结论。' },
   lab: { eyebrow: 'SMALL EXPERIMENTS, OPEN QUESTIONS', title: en ? 'Permission to be curious.' : '给好奇心，一点自由。', description: en ? 'Tiny prototypes, playful explorations, and thoughts that are still finding their shape. A place to try something before knowing where it leads.' : '小型实验、创意原型和尚未成熟的念头。不必先知道答案，可以从「试试看」开始。' },
 };
 const heading = headings[section];
@@ -35,8 +35,7 @@ const heading = headings[section];
     <p class="empty-state" data-empty hidden={projects.length > 0}>{en ? 'Nothing here yet. Try another view, or come back when a new project takes root.' : '这里暂时留白。可以换个筛选，或等一个新项目慢慢扎根。'}</p>
   </>}
   {section === 'journal' && <>
-    <div class="filters" data-filter-group="category" aria-label={en ? 'Filter journal entries' : '筛选手记'}>{['all', 'building', 'learning', 'reflection'].map(category => <button type="button" class="filter-button" data-filter={category} aria-pressed={category === 'all' ? 'true' : 'false'}>{category === 'all' ? en ? 'All writing' : '全部记录' : categoryLabel(category, lang)}</button>)}
-      <label class="tag-select-wrap"><span class="sr-only">{en ? 'Writing type' : '记录类型'}</span><select class="tag-select" data-writing-format><option value="all">{en?'All writing':'全部类型'}</option><option value="journal">{en?'Journal':'个人手记 · Journal'}</option><option value="devlog">{en?'Dev Log':'开发日志 · Dev Log'}</option></select></label>
+    <div class="filters" data-filter-group="category" aria-label={en ? 'Filter journal entries' : '筛选手记'}>{['all', ...new Set(posts.map(post => post.data.category))].map(category) => <button type="button" class="filter-button" data-filter={category} aria-pressed={category === 'all' ? 'true' : 'false'}>{category === 'all' ? en ? 'All writing' : '全部记录' : categoryLabel(category, lang)}</button>)}
       <label class="tag-select-wrap"><span class="sr-only">{en ? 'Filter by tag' : '按标签筛选'}</span><select class="tag-select" data-tag-select><option value="">{en ? 'All tags' : '所有标签'}</option>{tags.map(tag => <option value={tag}>{tag}</option>)}</select></label>
     </div>
     <p class="results-note" aria-live="polite" data-results data-unit={en ? 'entries' : '篇记录'}>{posts.length} {en ? 'entries' : '篇记录'}</p>
