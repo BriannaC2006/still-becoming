@@ -8,11 +8,19 @@ draft: false
 reviewStatus: approved
 placeholder: false
 localPreview: false
+started: '2026-07-12'
 status: growing
 featured: false
 order: 7
 tone: lilac
 tags: ["macOS","Productivity"]
+stack: [Swift, macOS]
+milestones:
+  - id: first-release
+    title: FloatingNote v1.0.0 released
+    date: '2026-07-12'
+    kind: milestone
+    summary: The first version became available on GitHub Releases.
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/FloatingNote
@@ -22,7 +30,7 @@ links:
 
 ## Where the story began
 
-The initial concept was a floating note-taking tool for capturing ideas at any moment.
+The idea came from playing browser-based mystery and puzzle games. I wanted to keep track of clues, passwords and deductions while playing in full screen, but switching windows or opening a separate notes app kept interrupting the experience. After searching online and on Xiaohongshu without finding a suitable tool, I decided to make one with help from Codex.
 
 ## From idea to reality
 
