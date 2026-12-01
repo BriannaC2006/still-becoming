@@ -15,12 +15,6 @@ order: 7
 tone: lilac
 tags: ["macOS","Productivity"]
 stack: [Swift, macOS]
-milestones:
-  - id: first-release
-    title: FloatingNote v1.0.0 released
-    date: '2026-07-12'
-    kind: milestone
-    summary: The first version became available on GitHub Releases.
 screenshots:
   - src: /media/projects/floatingnote/floatingnote.jpg
     alt: Actual FloatingNote window floating above a browser
@@ -39,6 +33,8 @@ links:
 The idea came from playing browser-based mystery and puzzle games. I wanted to keep track of clues, passwords and deductions while playing in full screen, but switching windows or opening a separate notes app kept interrupting the experience. After searching online and on Xiaohongshu without finding a suitable tool, I decided to make one with help from Codex.
 
 ## From idea to reality
+
+On July 12, I built the first version with Codex. Initially, notes could not be saved persistently. Later iterations added automatic saving and Apple Notes synchronization, refined the visual design, and made it possible to hide the note after writing and bring it back when needed.
 
 FloatingNote is a native macOS app designed to stay visible across Spaces and, where possible, above full-screen applications. The note can be dragged, resized, and adjusted in opacity. Text is saved automatically, and notes can be synced to Apple Notes. A menu provides controls for showing, hiding, saving, and quitting the app.
 
