@@ -75,9 +75,9 @@ test('a real static build keeps private media and records out of routes, timelin
     for(const text of [lab,ideaPage,connectedIdea]){assert.ok(!text.includes('HIDDEN_IDEA'));assert.ok(!text.includes('PRIVATE_IDEA_REFLECTION_SENTINEL'));assert.ok(!text.includes('archive-missing'));}
 
     assert.match(timeline,/RELEASE_PROJECT/);
-    assert.match(timeline,/RELEASE_ARTICLE/);
-    assert.match(timeline,/RELEASE_DEVLOG/);
-    assert.match(timeline,/data-kind="devlog"/);
+    assert.doesNotMatch(timeline,/RELEASE_ARTICLE/,'Journal essays remain on their own page, rather than duplicating in the timeline.');
+    assert.doesNotMatch(timeline,/RELEASE_DEVLOG/,'Development logs stay with their project, rather than filling the timeline.');
+    assert.doesNotMatch(timeline,/data-kind="devlog"/);
     const log=await readFile(path.join(root,'dist/journal/release-log/index.html'),'utf8');
     assert.match(log,/DEV LOG/);assert.match(log,/2020 年 2 月/);assert.match(log,/fixture-source/);
     assert.match(article,/RELEASE_DEVLOG/);assert.match(log,/RELEASE_ARTICLE/);
@@ -94,11 +94,11 @@ test('a real static build keeps private media and records out of routes, timelin
       assert.ok(!text.includes('值得再想一想'));
     }
     assert.match(timeline,/RELEASE_DECISION/);
-    assert.match(timeline,/RELEASE_PROJECT_NODE/);
-    assert.match(timeline,/#milestone-important-node/);
+    assert.doesNotMatch(timeline,/RELEASE_PROJECT_NODE/,'Internal milestones remain within their project.');
+    assert.doesNotMatch(timeline,/#milestone-important-node/);
     assert.match(project,/id="milestone-important-node"/);
     assert.ok(timeline.indexOf('data-year="2019"')<timeline.indexOf('data-year="2020"'));
-    assert.ok(timeline.indexOf('data-year="2020"')<timeline.indexOf('data-year="2022"'));
+    assert.doesNotMatch(timeline,/data-year="2022"/,'Publishing a personal essay must not create a timeline event.');
     const chapterIds=[...project.matchAll(/class="story-chapter" id="(story-[^"]+)"/g)].map(match=>match[1]);
     assert.deepEqual(chapterIds,['story-origin','story-making','story-choices','story-present','story-continuing']);
     assert.ok(!project.includes('story-prompt'));
