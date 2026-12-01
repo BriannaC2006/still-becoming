@@ -21,6 +21,12 @@ milestones:
     date: '2026-07-12'
     kind: milestone
     summary: The first version became available on GitHub Releases.
+screenshots:
+  - src: /media/projects/floatingnote/floatingnote.jpg
+    alt: Actual FloatingNote window floating above a browser
+    width: 1440
+    height: 905
+    caption: FloatingNote in use
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/FloatingNote
