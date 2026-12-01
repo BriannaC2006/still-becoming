@@ -8,11 +8,19 @@ draft: false
 reviewStatus: approved
 placeholder: false
 localPreview: false
+started: '2026-07-12'
 status: growing
 featured: false
 order: 7
 tone: lilac
 tags: ["macOS","个人效率"]
+stack: [Swift, macOS]
+milestones:
+  - id: first-release
+    title: FloatingNote v1.0.0 发布
+    date: '2026-07-12'
+    kind: milestone
+    summary: 首个版本通过 GitHub Releases 提供下载。
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/FloatingNote
@@ -22,7 +30,7 @@ links:
 
 ## 故事的起点
 
-最初的构想是一个可以随时捕捉灵感的悬浮式笔记工具。
+这个想法其实来自我玩网页推理和解谜游戏的经历。全屏玩游戏时，经常需要随手记下密码、线索和推理过程，但切换窗口或者打开备忘录都很麻烦。我在网上和小红书找了一圈，没有找到合适的工具，于是决定借助 Codex 自己做一个。
 
 ## 从想法到现实
 
