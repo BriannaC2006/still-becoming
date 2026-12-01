@@ -35,7 +35,7 @@ const heading = headings[section];
     <p class="empty-state" data-empty hidden={projects.length > 0}>{en ? 'Nothing here yet. Try another view, or come back when a new project takes root.' : '这里暂时留白。可以换个筛选，或等一个新项目慢慢扎根。'}</p>
   </>}
   {section === 'journal' && <>
-    <div class="filters" data-filter-group="category" aria-label={en ? 'Filter journal entries' : '筛选手记'}>{['all', ...new Set(posts.map(post => post.data.category))].map(category) => <button type="button" class="filter-button" data-filter={category} aria-pressed={category === 'all' ? 'true' : 'false'}>{category === 'all' ? en ? 'All writing' : '全部记录' : categoryLabel(category, lang)}</button>)}
+    <div class="filters" data-filter-group="category" aria-label={en ? 'Filter journal entries' : '筛选手记'}>{['all', ...new Set(posts.map(post => post.data.category))].map((category) => <button type="button" class="filter-button" data-filter={category} aria-pressed={category === 'all' ? 'true' : 'false'}>{category === 'all' ? en ? 'All writing' : '全部记录' : categoryLabel(category, lang)}</button>)}
       <label class="tag-select-wrap"><span class="sr-only">{en ? 'Filter by tag' : '按标签筛选'}</span><select class="tag-select" data-tag-select><option value="">{en ? 'All tags' : '所有标签'}</option>{tags.map(tag => <option value={tag}>{tag}</option>)}</select></label>
     </div>
     <p class="results-note" aria-live="polite" data-results data-unit={en ? 'entries' : '篇记录'}>{posts.length} {en ? 'entries' : '篇记录'}</p>
