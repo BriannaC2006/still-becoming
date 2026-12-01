@@ -21,6 +21,12 @@ milestones:
     date: '2026-07-12'
     kind: milestone
     summary: 首个版本通过 GitHub Releases 提供下载。
+screenshots:
+  - src: /media/projects/floatingnote/floatingnote.jpg
+    alt: FloatingNote 悬浮在浏览器窗口上的实际截图
+    width: 1440
+    height: 905
+    caption: FloatingNote 实际使用界面
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/FloatingNote
