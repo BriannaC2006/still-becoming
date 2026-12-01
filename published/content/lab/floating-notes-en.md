@@ -9,9 +9,10 @@ reviewStatus: approved
 placeholder: false
 localPreview: false
 kind: idea
-stage: seed
+stage: project
 categories: [personal-tools]
 order: 14
+relatedProjects: [floatingnote-en]
 ---
 
 ## Initial concept
