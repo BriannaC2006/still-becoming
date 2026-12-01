@@ -9,7 +9,7 @@ reviewStatus: approved
 placeholder: false
 localPreview: false
 started: '2026-09-08'
-status: growing
+status: resting
 tone: sage
 tags: ["学习"]
 links:

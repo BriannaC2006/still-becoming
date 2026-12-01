@@ -22,7 +22,7 @@ const chapters = storyChapters.filter(chapter => local || story?.[chapter.id] ||
 ---
   <div class="article-layout"><div class="story-reading">
     {chapters.map(chapter => <section class="story-chapter" id={`story-${chapter.id}`} aria-labelledby={`chapter-${chapter.id}`}>
-      <h2 id={`chapter-${chapter.id}`}>{en ? chapter.en : chapter.zh}</h2>
+      <h2 id={`chapter-${chapter.id}`}>{chapter.id==='origin'?(en?'Inspiration':'灵感'):(en ? chapter.en : chapter.zh)}</h2>
       {story?.[chapter.id] && <div class="prose" set:html={story[chapter.id]}/>}
       {!story && chapter.id === 'making' && <div class="prose"><Fragment set:html={html}/></div>}
       {local && story && !story[chapter.id] && <p class="story-prompt">{en ? 'Local editorial space — write this part in your own words.' : `本地写作提示 · ${chapter.prompt}`}</p>}
@@ -41,7 +41,7 @@ const chapters = storyChapters.filter(chapter => local || story?.[chapter.id] ||
       {chapter.id === 'continuing' && posts.length > 0 && <div class="related story-writing" id="project-writing">{[['journal',en?'Journal':'个人手记'],['devlog',en?'Dev Logs':'开发日志']].map(([kind,label])=>{const writing=posts.filter(post=>(post.data.format==='devlog'?'devlog':'journal')===kind);return writing.length>0 && <div><h3>{label}</h3>{writing.map(post=><a href={routeFor(post.data.lang,'journal',post.data.slug)}>{post.data.title}</a>)}</div>;})}</div>}
     </section>)}
     <a class="text-link" href={routeFor(lang, 'projects')}>{en ? 'Back to the project shelf' : '回到项目书架'}</a>
-  </div><aside class="article-aside"><nav class="aside-section" aria-label={en ? 'On this page' : '本页目录'}><h2>{en ? 'ON THIS PAGE' : '本页目录'}</h2><ul>{chapters.map(chapter => <li><a href={`#story-${chapter.id}`}>{en ? chapter.en : chapter.zh}</a></li>)}</ul></nav>
+  </div><aside class="article-aside"><nav class="aside-section" aria-label={en ? 'On this page' : '本页目录'}><h2>{en ? 'ON THIS PAGE' : '本页目录'}</h2><ul>{chapters.map(chapter => <li><a href={`#story-${chapter.id}`}>{chapter.id==='origin'?(en?'Inspiration':'灵感'):(en ? chapter.en : chapter.zh)}</a></li>)}</ul></nav>
     {project.data.stack.length > 0 && <section class="aside-section"><h2>{en ? 'TOOLS & MATERIALS' : '工具与材料'}</h2><div class="stack-tags">{project.data.stack.map(item => <span>{item}</span>)}</div></section>}
     {local && missing.length > 0 && <details class="archive-missing"><summary>{en ? 'Editorial checklist' : '本地待补清单'}</summary><p>{en ? 'Only visible during local review.' : '仅在本地审核时显示。'}</p><ul>{missing.map(item => <li>{item}</li>)}</ul></details>}
   </aside></div>

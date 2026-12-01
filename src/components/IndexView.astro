@@ -11,8 +11,8 @@ const { lang, section } = Astro.props;
 const en = lang === 'en';
 const all = await content();
 const localizedProjects = inLanguage(all.projects, lang);
-const projects = localizedProjects.length ? localizedProjects : all.projects;
-const posts = inLanguage(all.journal, lang);
+const projects = [...(localizedProjects.length ? localizedProjects : all.projects)].sort((a,b)=>(b.data.started||'').localeCompare(a.data.started||''));
+const posts = inLanguage(all.journal, lang).filter(post=>post.data.format!=='devlog');
 const experiments = inLanguage(all.lab, lang).filter(entry=>entry.data.kind!=='idea');
 const localizedIdeas=inLanguage(all.lab,lang).filter(entry=>entry.data.kind==='idea');
 const ideas=localizedIdeas.length?localizedIdeas:all.lab.filter(entry=>entry.data.kind==='idea');
@@ -30,8 +30,9 @@ const heading = headings[section];
   {section === 'projects' && en && !localizedProjects.length && projects.length > 0 && <p class="translation-notice">These archives are currently written in Chinese. The links open the original records; English translations have not been written yet.</p>}
   {section === 'projects' && <>
     <div class="filters" data-filter-group="status" aria-label={en ? 'Filter projects by status' : '按项目状态筛选'}>{['all', 'growing', 'seed', 'resting', 'completed', ...(import.meta.env.DEV ? ['unknown'] : [])].map((status) => <button type="button" class="filter-button" data-filter={status} aria-pressed={status === 'all' ? 'true' : 'false'}>{status === 'all' ? en ? 'All projects' : '所有项目' : statusLabel(status, lang)}</button>)}</div>
+    <div class="filters"><input type="search" data-project-search placeholder={en?'Search projects':'搜索项目'} aria-label={en?'Search projects':'搜索项目'}/><select data-project-order aria-label={en?'Sort projects':'项目排序'}><option value="desc">{en?'Newest first':'最近开始'}</option><option value="asc">{en?'Oldest first':'最早开始'}</option></select></div>
     <p class="results-note" aria-live="polite" data-results data-unit={en ? 'projects' : '个项目'}>{projects.length} {en ? 'projects' : '个项目'}</p>
-    <div class="project-grid all-projects">{projects.map(project => <div data-entry data-status={project.data.status}><ProjectCard project={project} lang={lang}/></div>)}</div>
+    <div class="project-grid all-projects">{projects.map(project => <div data-entry data-status={project.data.status} data-started={project.data.started||''}><ProjectCard project={project} lang={lang}/></div>)}</div>
     <p class="empty-state" data-empty hidden={projects.length > 0}>{en ? 'Nothing here yet. Try another view, or come back when a new project takes root.' : '这里暂时留白。可以换个筛选，或等一个新项目慢慢扎根。'}</p>
   </>}
   {section === 'journal' && <>
@@ -62,6 +63,8 @@ const heading = headings[section];
     const results = document.querySelector<HTMLElement>('[data-results]');
     const empty = document.querySelector<HTMLElement>('[data-empty]');
     const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const search = document.querySelector<HTMLInputElement>('[data-project-search]');
+    const order = document.querySelector<HTMLSelectElement>('[data-project-order]');
     let active = 'all';
     const params = new URLSearchParams(location.search);
     const requested = params.get(group.dataset.filterGroup || 'category');
@@ -76,9 +79,11 @@ const heading = headings[section];
       entries.forEach(entry => {
         const tags = JSON.parse(entry.dataset.tags || '[]') as string[];
         const show = (active === 'all' || entry.dataset[key] === active) && (!select?.value || tags.includes(select.value)) && (!writing || writing.value==='all' || entry.dataset.format===writing.value);
-        entry.hidden = !show;
-        if (show) count++;
+        const matches = show && (!search?.value || (entry.textContent||'').toLowerCase().includes(search.value.toLowerCase().trim()));
+        entry.hidden = !matches;
+        if (matches) count++;
       });
+      if(order) [...entries].sort((a,b)=>((a.dataset.started||'').localeCompare(b.dataset.started||''))*(order.value==='asc'?1:-1)).forEach(entry=>entry.parentElement?.append(entry));
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === active)));
       if (results) results.textContent = `${count} ${results.dataset.unit}`;
       if (empty) empty.hidden = count > 0;
@@ -91,6 +96,8 @@ const heading = headings[section];
       }
     }
     buttons.forEach(button => button.addEventListener('click', () => { active = button.dataset.filter || 'all'; update(); }));
+    search?.addEventListener('input',()=>update(false));
+    order?.addEventListener('change',()=>update(false));
     writing?.addEventListener('change', () => update());
     select?.addEventListener('change', () => update());
     update(false);

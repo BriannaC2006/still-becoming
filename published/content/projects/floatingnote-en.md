@@ -9,7 +9,7 @@ reviewStatus: approved
 placeholder: false
 localPreview: false
 started: '2026-07-12'
-status: growing
+status: resting
 featured: false
 order: 7
 tone: lilac

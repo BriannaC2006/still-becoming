@@ -7,18 +7,18 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const all = await content();
-const items = timelineItems(all, lang);
+const items = timelineItems(all, lang).filter(item => item.kind === 'project' || item.section === 'timeline');
 const dated = items.filter(item => item.when);
 const undated = items.filter(item => !item.when);
 const years = [...new Set(dated.map(item => item.when!.slice(0, 4)))];
 const projects = inLanguage(all.projects, lang);
 ---
 <div class="wrap page-content timeline-page" data-timeline-page>
-  <header class="page-header"><p class="eyebrow">DIFFERENT THREADS, ONE UNFOLDING STORY</p><h1>{en ? <>The days<br/>between the projects.</> : <>那些日子，<br/><em>慢慢连成线。</em></>}</h1><p>{en ? 'Projects, writing, decisions, and changes of mind, read together over time. The story continues beyond any single project.' : '项目的起点、写下的手记、重要的选择与成长节点，在时间里彼此照面。一次探索，也可能是另一段故事的开始。'}</p></header>
+  <header class="page-header"><p class="eyebrow">DIFFERENT THREADS, ONE UNFOLDING STORY</p><h1>{en ? <>The days<br/>between the projects.</> : <>那些日子，<br/><em>慢慢连成线。</em></>}</h1><p>{en ? 'A chronology of beginnings, meaningful decisions and turning points.' : '只留下项目的起点、重要的选择和成长节点。'}</p></header>
   <p class="timeline-intro">{en ? 'Dates keep their original precision. Undated records wait below, without an invented place in the chronology.' : '只按真实提供的时间排列，保留年、月或日的原有精度。没有日期的记录，先安放在时间之外。'}</p>
   {en && items.length === 0 && all.projects.some(project => project.data.lang === 'zh') && <p class="translation-notice">The current archives are written in Chinese. <a class="text-link" href={routeFor('zh', 'timeline')}>Read the original timeline</a></p>}
   <form class="timeline-controls" aria-label={en ? 'Explore the timeline' : '浏览时间线'}>
-    <label><span>{en ? 'Thread' : '记录类型'}</span><span class="timeline-select-wrap"><select data-timeline-kind>{['all','project','journal','devlog','milestone','decision','growth'].map(kind => <option value={kind}>{kind === 'all' ? en ? 'All records' : '全部记录' : momentLabel(kind, lang)}</option>)}</select></span></label>
+    <label><span>{en ? 'Thread' : '记录类型'}</span><span class="timeline-select-wrap"><select data-timeline-kind>{['all','project','milestone','decision','growth'].map(kind => <option value={kind}>{kind === 'all' ? en ? 'All records' : '全部记录' : momentLabel(kind, lang)}</option>)}</select></span></label>
     <label><span>{en ? 'Project' : '关联项目'}</span><span class="timeline-select-wrap"><select data-timeline-project><option value="">{en ? 'Across all projects' : '所有项目的线索'}</option>{projects.map(project => <option value={project.id}>{project.data.title}</option>)}</select></span></label>
     <label><span>{en ? 'Read from' : '阅读顺序'}</span><span class="timeline-select-wrap"><select data-timeline-order><option value="asc">{en ? 'The beginning' : '从起点读起'}</option><option value="desc">{en ? 'The most recent' : '从最近读起'}</option></select></span></label>
   </form>
