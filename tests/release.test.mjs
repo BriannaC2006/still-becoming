@@ -95,8 +95,12 @@ test('a real static build keeps private media and records out of routes, timelin
       assert.ok(!text.includes('值得再想一想'));
     }
     assert.match(timeline,/RELEASE_DECISION/);
-    assert.doesNotMatch(timeline,/RELEASE_PROJECT_NODE/,'Internal milestones remain within their project.');
-    assert.doesNotMatch(timeline,/#milestone-important-node/);
+    const branch = timeline.match(/<details class="project-branch"[^>]*>[\s\S]*?RELEASE_PROJECT_NODE[\s\S]*?<\/details>/)?.[0];
+    assert.ok(branch, 'Public milestones appear in a collapsed project branch.');
+    assert.match(branch, /#milestone-important-node/);
+    assert.match(branch, /RELEASE_UNDATED_NODE/);
+    assert.doesNotMatch(branch, /<details[^>]*\sopen(?:\s|=|>)/);
+    assert.doesNotMatch(timeline.replace(/<details class="project-branch"[^>]*>[\s\S]*?<\/details>/g,''), /RELEASE_PROJECT_NODE|RELEASE_UNDATED_NODE/, 'Milestones do not become separate main timeline records.');
     assert.match(project,/id="milestone-important-node"/);
     assert.ok(timeline.indexOf('data-year="2019"')<timeline.indexOf('data-year="2020"'));
     assert.doesNotMatch(timeline,/data-year="2022"/,'Publishing a personal essay must not create a timeline event.');
