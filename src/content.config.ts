@@ -42,7 +42,8 @@ const projects = defineCollection({
 const journal = defineCollection({
   loader: loader('journal'),
   schema: common.extend({
-    category: z.enum(['building', 'learning', 'reflection']),
+    category: z.enum(['building', 'learning', 'reflection', 'experiment']),
+    showInJournal: z.boolean().optional(),
     format: z.enum(['devlog', 'thought', 'retrospective', 'learning']).optional(),
     occurred: partialDate,
     origin: z.preprocess(blank, z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional()),
