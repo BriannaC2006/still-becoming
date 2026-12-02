@@ -20,9 +20,10 @@ export const dateLabel = (date: Date, lang: Lang) => new Intl.DateTimeFormat(lan
   year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
 }).format(date);
 export const categoryLabel = (value: string, lang: Lang) => ({
-  building: lang === 'zh' ? '构建' : 'Building',
-  learning: lang === 'zh' ? '探索' : 'Learning',
-  reflection: lang === 'zh' ? '随想' : 'Reflection',
+  building: lang === 'zh' ? '开发' : 'Development',
+  experiment: lang === 'zh' ? '实验' : 'Experiment',
+  learning: lang === 'zh' ? '学习' : 'Learning',
+  reflection: lang === 'zh' ? '感想' : 'Reflection',
 }[value] || value);
 export const statusLabel = (value: string, lang: Lang) => ({
   unknown: lang === 'zh' ? '状态待确认' : 'Status to confirm',

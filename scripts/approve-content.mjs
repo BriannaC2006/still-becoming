@@ -25,7 +25,7 @@ try {
     if(!published.some(item=>item.collection===collection&&item.id===ref) && !(entry.collection===collection&&entry.id===ref)) throw new Error(`First review and export the linked ${collection}/${ref}.`);
   }
   const common=['title','description','lang','slug','translationKey','date','updated','tags'];
-  const fields={projects:['started','status','featured','order','coverLabel','tone','screenshots','links','stack','relatedPosts','milestones'],journal:['category','format','occurred','origin','basedOn','relatedProjects'],timeline:['occurred','kind','relatedProjects','relatedPosts'],lab:['kind','stage','categories','order','images','references','relatedIdeas','relatedProjects','relatedPosts','demo']};
+  const fields={projects:['started','status','featured','order','coverLabel','tone','screenshots','links','stack','relatedPosts','milestones'],journal:['category','format','occurred','origin','basedOn','relatedProjects','showInJournal'],timeline:['occurred','kind','relatedProjects','relatedPosts'],lab:['kind','stage','categories','order','images','references','relatedIdeas','relatedProjects','relatedPosts','demo']};
   const data=Object.fromEntries([...common,...fields[entry.collection]].filter(key=>entry.data[key]!==undefined).map(key=>[key,entry.data[key]]));
   // A personal article may draw on a private log. Only link that log publicly after its own review.
   if(data.basedOn)data.basedOn=data.basedOn.filter(id=>published.some(item=>item.collection==='journal'&&item.id===id));
