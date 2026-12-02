@@ -1,6 +1,6 @@
 ---
-title: "Further creative development"
-description: "Creative writing from the original project archive"
+title: "Recurring assignments and bilingual design"
+description: "September 9 design ideas, current features and limitations."
 lang: en
 slug: ddl-planner-creative-evolution
 translationKey: ddl-planner-creative-evolution
