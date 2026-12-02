@@ -15,37 +15,16 @@ localPreview: false
 relatedProjects: [elsewhere-en]
 ---
 
-If Art Within gives paintings a spatial form, Dream Archive gives literature and music a spatial form. It moves beyond imagined fictional settings to transform words, melodies and emotions into worlds visitors can enter.
+Dream Archive made me wonder: if scenes can be fictional and imagined, could we also build them from lyrics, poetry, literature and music? Instead of relying on an existing painting, we could turn the atmosphere evoked by words and melodies into a space.
 
-**Where words and melodies become worlds.**
+## Four sources of inspiration
 
-### Four sources of inspiration
+**Poetry**: Wang Wei's Autumn Evening in the Mountains could become an explorable landscape of rain-washed woods, moonlight through pines and clear water flowing over stones, accompanied by streams, insects and gently moving bamboo.
 
-**Poetry:** Wang Wei's *Autumn Evening in the Mountains* suggests a forest after rain, moonlight through pines, and a stream over stones, accompanied by flowing water, insects and gently moving bamboo leaves.
+**Literature**: The Little Prince could inspire a lonely asteroid, a rose, distant stars and changing sunsets, expressing the settings and emotions of literature.
 
-**Literature:** *The Little Prince* suggests a solitary asteroid, a rose, distant stars and changing sunsets, translating literary scenes and emotions into visual experience.
+**Music**: Debussy's Clair de lune could inspire a silver-blue lake, hazy moonlight and drifting particles, with lighting, colors and motion responding to the mood of the music.
 
-**Music:** Debussy's *Clair de lune* suggests a silver-blue lake, hazy moonlight and slowly drifting particles, with light, color and movement responding to musical emotion.
+**Imagination**: My own dreams, memories, journal entries and spontaneous ideas could inspire worlds unrestricted by existing artworks.
 
-**Imagination:** Personal dreams, memories, notes and spontaneous ideas, unrestricted by existing artworks.
-
-### Three distinct collections
-
-| Collection | Inspiration | Creative principle |
-| --- | --- | --- |
-| Art Within | Painting and visual art | Bring still art to life |
-| Little Worlds | Real places, cities and nature | Condense reality into art |
-| Dream Archive | Poetry, literature, music and imagination | Give intangible moods a form |
-
-### Distinct interactions
-
-- Poetry-driven: scenery appears as lines of poetry emerge.
-- Literature-driven: space and lighting evolve with narrative fragments.
-- Music-driven: melody, rhythm and timbre shape environmental motion.
-- Free immersion: hide the text and linger in the atmosphere.
-
-These are proposed interactions, not released features. Early works should prioritize public-domain poetry, literature and classical compositions, with clearly licensed recordings. Rights in translations, recordings and visual materials must be checked separately. The named works are illustrative examples.
-
-This direction moves Elsewhere beyond 3D modeling toward intermedial art.
-
-**Turn what can be seen, heard, or only imagined into worlds we can enter.**
+*Where words and melodies become worlds.*
