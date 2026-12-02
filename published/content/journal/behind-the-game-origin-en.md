@@ -18,6 +18,6 @@ Initially, I wanted to build a personal game review website to record the games 
 
 On July 17, 2026, I began transitioning my Xiaohongshu account toward game content and sharing game experiences through My Game Archive, combining screenshots, gameplay explanations, strengths, weaknesses and personal ratings to help readers decide whether a game suited them.
 
-As I continued creating content, I realized that my interests extended beyond ratings and recommendations to the art, music, design principles and cultural context behind games. I wanted to investigate these subjects rather than stop at summaries of my experience.
+I went on to publish six My Game Archive posts focused solely on individual game reviews. In late November 2026, I realized that my interests extended beyond ratings and recommendations to the art, music, design principles and cultural context behind games. I wanted to investigate these subjects rather than stop at summaries of my experience.
 
 This led me to build Behind the Game, extending my original personal review concept into an editorial website combining game reviews and in-depth features.
