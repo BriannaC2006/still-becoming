@@ -13,7 +13,7 @@ export function assertPublicText(text) {
 
 const publicFields={
   projects:['started','status','featured','order','coverLabel','tone','screenshots','links','stack','relatedPosts','milestones'],
-  journal:['category','format','occurred','origin','basedOn','relatedProjects'],
+  journal:['category','format','occurred','origin','basedOn','relatedProjects','showInJournal'],
   timeline:['occurred','kind','relatedProjects','relatedPosts'],
   lab:['kind','stage','categories','order','images','references','relatedIdeas','relatedProjects','relatedPosts','demo'],
 };
@@ -21,6 +21,7 @@ export function assertPublicSnapshot(collection,data,body) {
   const common=['title','description','lang','slug','translationKey','date','updated','tags','draft','reviewStatus','placeholder','localPreview'];
   const allowed=[...common,...publicFields[collection]||[]];
   if(Object.keys(data).some(key=>!allowed.includes(key)))throw new Error('Public snapshots contain unsupported metadata. Keep source records and editorial notes in private files.');
+  if(collection==='journal' && data.showInJournal!==undefined && typeof data.showInJournal!=='boolean')throw new Error('showInJournal must be a boolean.');
   for(const [field,fields]of [['screenshots',['src','alt','width','height','caption']],['images',['src','alt','width','height','caption']],['references',['label','url']],['milestones',['id','title','date','kind','summary']],['links',['label','url']]]) {
     for(const item of data[field]||[])if(Object.keys(item).some(key=>!fields.includes(key)))throw new Error('Public snapshots contain private or unsupported nested metadata.');
   }
