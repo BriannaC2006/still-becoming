@@ -32,6 +32,12 @@ milestones:
     date: '2026-12-01'
     title: "Voice science article section launches"
     summary: "Launched the VoiceMotion Lab article section."
+screenshots:
+  - src: /media/projects/shengdong/screenshot.png
+    alt: "Shengdong homepage with course navigation, an introduction to Chinese expression practice, and an illustrative voice observation panel."
+    width: 3024
+    height: 1650
+    caption: "Shengdong homepage. The waveform and spectrum in the observation panel are interface illustrations, not actual assessment results."
 links:
   - label: Visit Shengdong
     url: https://deyinn.com/

@@ -32,6 +32,12 @@ milestones:
     date: '2026-12-01'
     title: "声音科普文章栏目上线"
     summary: "上线 VoiceMotion Lab 文章栏目。"
+screenshots:
+  - src: /media/projects/shengdong/screenshot.png
+    alt: "声动首页，展示课程导航、中文表达训练介绍与声音观察窗示意。"
+    width: 3024
+    height: 1650
+    caption: "声动首页。声音观察窗中的波形与频谱为界面示意，不代表真实测评结果。"
 links:
   - label: 访问声动
     url: https://deyinn.com/
