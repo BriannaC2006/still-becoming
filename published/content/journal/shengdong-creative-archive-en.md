@@ -1,6 +1,6 @@
 ---
-title: "Project origins and development"
-description: "Creative writing from the original project archive"
+title: "From field learning to launching Shengdong"
+description: "Field learning, platform development, launch and voice science."
 lang: en
 slug: shengdong-creative-archive
 translationKey: shengdong-creative-archive

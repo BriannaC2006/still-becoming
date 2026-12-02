@@ -1,6 +1,6 @@
 ---
-title: "创作构思的进一步发展"
-description: "原有项目档案中的创作记录"
+title: "循环作业与中英文切换"
+description: "九月九日的功能构思，以及当前实现与限制。"
 lang: zh
 slug: ddl-planner-creative-evolution
 translationKey: ddl-planner-creative-evolution

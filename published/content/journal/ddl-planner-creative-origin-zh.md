@@ -1,6 +1,6 @@
 ---
-title: "最初的创作构思"
-description: "原有项目档案中的创作记录"
+title: "从截止日期清单到学习工作量规划"
+description: "最初的需求、首页设计与任务优先顺序。"
 lang: zh
 slug: ddl-planner-creative-origin
 translationKey: ddl-planner-creative-origin

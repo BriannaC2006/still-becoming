@@ -1,6 +1,6 @@
 ---
-title: "Initial creative direction"
-description: "Creative writing from the original project archive"
+title: "From deadline lists to workload planning"
+description: "Initial needs, dashboard design and task priorities."
 lang: en
 slug: ddl-planner-creative-origin
 translationKey: ddl-planner-creative-origin
