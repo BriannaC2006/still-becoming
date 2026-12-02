@@ -5,6 +5,7 @@ lang: en
 slug: behind-the-game-editorial
 translationKey: behind-the-game-editorial
 date: '2026-12-02'
+occurred: '2026-12-02'
 format: devlog
 category: building
 draft: false
@@ -14,4 +15,4 @@ localPreview: false
 relatedProjects: [behind-the-game-en]
 ---
 
-The site has published features on the art of Monument Valley and Machinarium, alongside an A Little to the Left review (My Game Archive Vol.01). Features combine game imagery, artistic context and references; reviews offer multidimensional ratings, concise verdicts and decision guidance.
+As of December 2, the site has published features on the art of Monument Valley and Machinarium, alongside an A Little to the Left review (My Game Archive Vol.01). Features combine game imagery, artistic context and references; reviews offer multidimensional ratings, concise verdicts and decision guidance.
