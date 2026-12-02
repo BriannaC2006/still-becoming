@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import { type Project } from '../lib/content';
+import { content, postsFor, type Project } from '../lib/content';
 import { preciseDateLabel } from '../lib/dates.mjs';
 import { routeFor, withBase, statusLabel, type Lang } from '../lib/site';
 import ProjectStory from './ProjectStory.astro';
@@ -9,13 +9,18 @@ interface Props { project: Project; lang: Lang; translated: boolean; log?: boole
 const { project, lang, log = false } = Astro.props;
 const en = lang === 'en';
 const { Content } = await render(project);
+const all = await content();
+const logs = postsFor(project,all.journal).filter(p=>p.data.format==='devlog' && p.data.lang===lang).sort((a,b)=>(b.data.occurred||'').localeCompare(a.data.occurred||''));
 ---
 <article class="detail-wrap project-archive">
   <nav class="breadcrumbs" aria-label={en ? 'Breadcrumbs' : '面包屑导航'}><a href={routeFor(lang)}>{en ? 'Home' : '首页'}</a><span aria-hidden="true">/</span><a href={routeFor(lang, 'projects')}>{en ? 'Projects' : '项目'}</a><span aria-hidden="true">/</span><span>{project.data.title}</span></nav>
   <header class="detail-header"><p class="eyebrow">A PROJECT, AND THE STORY AROUND IT</p><h1>{project.data.title}</h1><p>{project.data.description}</p><div class="detail-meta">{project.data.started && <span>{en ? 'Began' : '开始于'} · {preciseDateLabel(project.data.started, lang)}</span>}{project.data.status !== 'unknown' && <span>{statusLabel(project.data.status, lang)}</span>}{project.data.tags.map(tag => <span>#{tag}</span>)}</div></header>
   <ReviewNote entry={project} lang={lang}/>
   <nav class="project-subnav" aria-label={en?'Project sections':'项目栏目'}><a aria-current={!log?'page':undefined} href={routeFor(lang,'projects',project.data.slug)}>{en?'Overview':'概览'}</a><a aria-current={log?'page':undefined} href={routeFor(lang,'projects',project.data.slug)+'log/'}>{en?'Creative Log':'创作日志'}</a></nav>
-  {log ? <ProjectStory project={project} lang={lang}><Content/></ProjectStory> : <>
+  {log ? <>
+    {logs.length>0 && <section class="creative-log-list"><h2>{en?'Creative entries':'创作记录'}</h2>{logs.map(post=><a class="creative-entry" href={routeFor(lang,'journal',post.data.slug)}><span>{post.data.occurred&&preciseDateLabel(post.data.occurred,lang)}</span><strong>{post.data.title}</strong><span>{post.data.description} →</span></a>)}</section>}
+    <ProjectStory project={project} lang={lang}><Content/></ProjectStory>
+  </> : <>
     <section class="project-overview">
       {project.data.links.length>0 && <div class="overview-links">{project.data.links.map(link=><a class="text-link" href={link.url}>{link.label} ↗</a>)}</div>}
       {project.data.screenshots.length>0 && <div class="screenshot-gallery">{project.data.screenshots.map(image=><figure class="detail-cover"><img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy"/>{image.caption&&<figcaption>{image.caption}</figcaption>}</figure>)}</div>}
@@ -28,6 +33,6 @@ const { Content } = await render(project);
     if(location.hash.startsWith('#milestone-') && !location.pathname.endsWith('/log/')) location.replace(location.pathname.replace(/\/?$/,'/')+'log/'+location.hash);
   </script>
   <style>
-    .project-subnav{display:flex;gap:1.6rem;border-bottom:1px solid #b9aec255;margin:1.5rem 0 2rem}.project-subnav a{padding:.7rem .2rem;text-decoration:none;color:inherit}.project-subnav a[aria-current=page]{border-bottom:2px solid #9b89ae;font-weight:600}.project-overview{display:grid;gap:1.5rem}.overview-links{display:flex;gap:1rem;flex-wrap:wrap}.creative-entry{display:grid;gap:.5rem;padding:1.5rem;border:1px solid #b9aec255;border-radius:16px;text-decoration:none;color:inherit}.creative-entry span{font-size:.9rem;opacity:.75}.legacy-anchors{height:0;overflow:hidden}
+    .creative-log-list{display:grid;gap:.8rem;margin-bottom:2rem}.project-subnav{display:flex;gap:1.6rem;border-bottom:1px solid #b9aec255;margin:1.5rem 0 2rem}.project-subnav a{padding:.7rem .2rem;text-decoration:none;color:inherit}.project-subnav a[aria-current=page]{border-bottom:2px solid #9b89ae;font-weight:600}.project-overview{display:grid;gap:1.5rem}.overview-links{display:flex;gap:1rem;flex-wrap:wrap}.creative-entry{display:grid;gap:.5rem;padding:1.5rem;border:1px solid #b9aec255;border-radius:16px;text-decoration:none;color:inherit}.creative-entry span{font-size:.9rem;opacity:.75}.legacy-anchors{height:0;overflow:hidden}
   </style>
 </article>
