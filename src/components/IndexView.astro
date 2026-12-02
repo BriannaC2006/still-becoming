@@ -10,7 +10,7 @@ const en = lang === 'en';
 const all = await content();
 const localizedProjects = inLanguage(all.projects, lang);
 const projects = [...(localizedProjects.length ? localizedProjects : all.projects)].sort((a,b)=>(b.data.started||'').localeCompare(a.data.started||''));
-const posts = inLanguage(all.journal, lang).filter(post=>post.data.format!=='devlog');
+const posts = inLanguage(all.journal, lang).filter(post=>post.data.showInJournal ?? post.data.format!=='devlog').sort((a,b)=>(b.data.occurred||b.data.date?.toISOString().slice(0,10)||'').localeCompare(a.data.occurred||a.data.date?.toISOString().slice(0,10)||''));
 const experiments = inLanguage(all.lab, lang).filter(entry=>entry.data.kind!=='idea');
 const localizedIdeas=inLanguage(all.lab,lang).filter(entry=>entry.data.kind==='idea');
 const ideas=[...(localizedIdeas.length?localizedIdeas:all.lab.filter(entry=>entry.data.kind==='idea')), ...experiments];
@@ -34,11 +34,11 @@ const heading = headings[section];
     <p class="empty-state" data-empty hidden={projects.length > 0}>{en ? 'Nothing here yet. Try another view, or come back when a new project takes root.' : '这里暂时留白。可以换个筛选，或等一个新项目慢慢扎根。'}</p>
   </>}
   {section === 'journal' && <>
-    <div class="filters" data-filter-group="category" aria-label={en ? 'Filter journal entries' : '筛选手记'}>{['all', ...new Set(posts.map(post => post.data.category))].map((category) => <button type="button" class="filter-button" data-filter={category} aria-pressed={category === 'all' ? 'true' : 'false'}>{category === 'all' ? en ? 'All writing' : '全部记录' : categoryLabel(category, lang)}</button>)}
+    <div class="filters" data-filter-group="category" aria-label={en ? 'Filter journal entries' : '筛选手记'}>{['all', 'reflection', 'experiment', 'building', 'learning'].map((category) => <button type="button" class="filter-button" data-filter={category} aria-pressed={category === 'all' ? 'true' : 'false'}>{category === 'all' ? en ? 'All writing' : '全部记录' : categoryLabel(category, lang)}</button>)}
       <label class="tag-select-wrap"><span class="sr-only">{en ? 'Filter by tag' : '按标签筛选'}</span><select class="tag-select" data-tag-select><option value="">{en ? 'All tags' : '所有标签'}</option>{tags.map(tag => <option value={tag}>{tag}</option>)}</select></label>
     </div>
     <p class="results-note" aria-live="polite" data-results data-unit={en ? 'entries' : '篇记录'}>{posts.length} {en ? 'entries' : '篇记录'}</p>
-    <div class="post-list">{posts.map(post => <PostRow post={post} lang={lang}/>)}</div>
+    <div class="post-list">{posts.map(post => <PostRow post={post} lang={lang} projects={all.projects.filter(project=>post.data.relatedProjects.some(ref=>ref.id===project.id)).map(project=>project.data.title)}/>)}</div>
     <p class="empty-state" data-empty hidden={posts.length > 0}>{en ? 'No entries in this view. Try another category or tag.' : '这个角落暂时没有记录。试试其他分类或标签。'}</p>
     <noscript><p class="editorial-note">{en ? 'All entries are shown. Enable JavaScript to use category and tag filters.' : '当前显示全部文章；分类与标签筛选需要启用 JavaScript。'}</p></noscript>
   </>}
