@@ -46,6 +46,7 @@ const journal = defineCollection({
     showInJournal: z.boolean().optional(),
     format: z.enum(['devlog', 'thought', 'retrospective', 'learning']).optional(),
     occurred: partialDate,
+    sequence: z.number().int().nonnegative().optional(),
     origin: z.preprocess(blank, z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional()),
     basedOn: z.array(reference('journal')).default([]),
     relatedProjects: z.array(reference('projects')).default([]),
