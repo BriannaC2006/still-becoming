@@ -84,7 +84,9 @@ test('a real static build keeps private media and records out of routes, timelin
     const home=await readFile(path.join(root,'dist/index.html'),'utf8');
     assert.ok(!home.includes('RELEASE_DEVLOG'),'The personal Journal area must not present a Dev Log as a personal essay.');
     const index=await readFile(path.join(root,'dist/journal/index.html'),'utf8');
-    assert.doesNotMatch(index,/data-format="devlog"/,'Development logs should not appear on the personal Journal landing page.');
+    assert.doesNotMatch(index,/RELEASE_DEVLOG|HIDDEN_DEVLOG/,'Unselected development logs must remain outside the Journal landing page.');
+    assert.match(index,/elsewhere-jacaranda-prototype/,'Selected experiment must appear in Journal.');
+    assert.match(index,/elsewhere-cafe-terrace-prototype/,'Selected painting experiment must appear in Journal.');
     assert.match(index,/data-format="journal"/);
     for(const text of [timeline,project,article,log,index,rss]) {
       assert.ok(!text.includes('HIDDEN_DEVLOG'));
