@@ -1,6 +1,6 @@
 ---
-title: "Forming the creative direction"
-description: "A creative record from Elsewhere"
+title: "From an abandoned art experiment to Elsewhere"
+description: "Art studies, earlier experiments, and an unexpectedly successful jacaranda prototype."
 lang: en
 slug: elsewhere-creative-direction
 translationKey: elsewhere-creative-direction
@@ -19,7 +19,11 @@ relatedProjects: [elsewhere-en]
 
 ## Inspiration
 
-Create worlds that can be entered rather than merely viewed. Three collections share one interaction system.
+I used to study art, and I have long felt that immersive virtual spaces could complement art education, allowing people not only to look at a work but to enter the world it depicts. My earlier experiments did not turn out as I had hoped, so I set the idea aside.
+
+Today, while browsing Douyin, I came across a video of a Sydney jacaranda street corner that included a prompt. I tried the prompt in Codex, and the result exceeded my expectations. It brought my earlier idea back to mind: if a real street corner can become an interactive three-dimensional scene, could paintings become explorable spaces too? Could I preserve their artistic character while adding explanations of their background and art history, bringing appreciation and learning together?
+
+That is where Elsewhere began.
 
 ## Collections
 
