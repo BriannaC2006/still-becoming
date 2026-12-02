@@ -7,8 +7,8 @@ export const site = {
   name: null, email: null, github: null,
 };
 export const labels = {
-  zh: { home: '首页', projects: '项目', journal: '手记', timeline: '时间线', lab: '实验室', about: '关于' },
-  en: { home: 'Home', projects: 'Projects', journal: 'Journal', timeline: 'Timeline', lab: 'Lab', about: 'About' },
+  zh: { home: '首页', projects: '项目', journal: '手记', timeline: '时间线', lab: '灵感花园', about: '关于' },
+  en: { home: 'Home', projects: 'Projects', journal: 'Journal', timeline: 'Timeline', lab: 'Idea Garden', about: 'About' },
 };
 export const sections: Section[] = ['home', 'projects', 'journal', 'timeline', 'lab', 'about'];
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
