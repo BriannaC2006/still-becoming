@@ -21,7 +21,7 @@ const purposes:Record<string,[string,string]>={
 };
 const purpose=purposes[project.data.slug]?.[en?1:0];
 const all = await content();
-const elsewhereOrder = ['elsewhere-creative-direction','elsewhere-jacaranda-prototype','elsewhere-dream-archive','elsewhere-cafe-terrace-prototype'];
+const elsewhereOrder = ['elsewhere-creative-direction','elsewhere-dream-archive','elsewhere-jacaranda-prototype','elsewhere-cafe-terrace-prototype'];
 const diaryOrder = (slug:string) => elsewhereOrder.includes(slug) ? elsewhereOrder.indexOf(slug) : 999;
 const logs = postsFor(project,all.journal).filter(p=>p.data.format==='devlog' && p.data.lang===lang).sort((a,b)=>(a.data.occurred||'9999').localeCompare(b.data.occurred||'9999') || (project.data.slug==='elsewhere' ? diaryOrder(a.data.slug)-diaryOrder(b.data.slug) : 0) || Number(!/origin|direction/.test(a.data.slug))-Number(!/origin|direction/.test(b.data.slug)));
 const migrated=['elsewhere','reverie','terrarium','celestia','ddl-planner','shengdong','floatingnote','sat-grammar'].includes(project.data.slug) && logs.length>0;
