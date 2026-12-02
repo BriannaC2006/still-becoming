@@ -8,7 +8,21 @@ draft: false
 reviewStatus: approved
 placeholder: false
 localPreview: false
+started: '2026-07-08'
 status: growing
+milestones:
+  - id: xiaohongshu
+    date: '2026-07-17'
+    title: "小红书游戏内容转型"
+    summary: "开始 My Game Archive 系列。"
+  - id: editorial-direction
+    date: '2026-11'
+    title: "转向游戏文化研究"
+    summary: "十一月下旬，从六篇单款测评延伸至艺术、设计与文化研究。"
+  - id: public-repository
+    date: '2026-11-29'
+    title: "公开发布仓库建立"
+    summary: "Behind the Game"
 tone: sage
 tags: ["独立游戏","游戏文化","内容创作"]
 links:
