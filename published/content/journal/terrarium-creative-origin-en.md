@@ -1,5 +1,5 @@
 ---
-title: "Project origins and development"
+title: "A miniature aquarium ecosystem concept"
 description: "Creative writing from the original project archive"
 lang: en
 slug: terrarium-creative-origin
@@ -15,10 +15,6 @@ localPreview: false
 relatedProjects: [terrarium-en]
 ---
 
-## Inspiration
-
 A miniature ecosystem that changes with real time. Players could acquire fish, grow aquatic plants, decorate tanks, observe ecological changes, and simulate water quality and lighting.
-
-## Next steps
 
 Keep as an independent cozy game concept, potentially starting with a miniature aquarium prototype.
