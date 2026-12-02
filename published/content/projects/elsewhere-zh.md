@@ -1,6 +1,6 @@
 ---
 title: "Elsewhere · 艺术虚拟空间"
-description: "进入、探索与停留。"
+description: "Elsewhere 是一个沉浸式数字艺术空间项目，将名画、现实微缩景观与诗歌、文学、音乐中的想象世界转化为可探索的三维场景，并尝试结合艺术科普。"
 lang: zh
 slug: elsewhere
 translationKey: elsewhere
