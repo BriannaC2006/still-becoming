@@ -1,5 +1,5 @@
 ---
-title: "创作构思的进一步发展"
+title: "从观看艺术到参与创作"
 description: "原有项目档案中的创作记录"
 lang: zh
 slug: reverie-creative-evolution
@@ -14,8 +14,6 @@ placeholder: false
 localPreview: false
 relatedProjects: [reverie-zh]
 ---
-
-## 2026 年 12 月 1 日 · 从观看到参与
 
 今天将互动艺术从虚拟空间中独立出来。核心区别不在技术，而在用户的角色：Elsewhere 中的访客探索已有空间，Reverie 中的访客通过动作改变作品，甚至决定作品最终的形态。
 
