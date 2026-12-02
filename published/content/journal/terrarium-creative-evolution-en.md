@@ -1,5 +1,5 @@
 ---
-title: "Further creative development"
+title: "An ecosystem evolving in real time"
 description: "Creative writing from the original project archive"
 lang: en
 slug: terrarium-creative-evolution
@@ -14,8 +14,6 @@ placeholder: false
 localPreview: false
 relatedProjects: [terrarium-en]
 ---
-
-## December 1, 2026 · Independent game concept
 
 While organizing the digital art directions, the aquarium and miniature ecosystem idea became an independent concept. Unlike Elsewhere, the space would evolve with real time, with players shaping it through fish, aquatic plants and tank decoration.
 

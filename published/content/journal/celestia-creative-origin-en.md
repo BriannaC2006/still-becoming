@@ -1,5 +1,5 @@
 ---
-title: "Initial creative direction"
+title: "A personal star map"
 description: "Creative writing from the original project archive"
 lang: en
 slug: celestia-creative-origin
@@ -15,10 +15,6 @@ localPreview: false
 relatedProjects: [celestia-en]
 ---
 
-## Inspiration
-
 Turn wishes, journal entries, and memories into stars in a personal star map. Moon phases, constellations, tarot and symbolic astrology could support emotional expression and self-exploration rather than scientific prediction.
-
-## Next steps
 
 Keep as an independent concept, potentially beginning with an interactive personal star map.

@@ -1,5 +1,5 @@
 ---
-title: "创作构思的进一步发展"
+title: "以星空记录愿望与记忆"
 description: "原有项目档案中的创作记录"
 lang: zh
 slug: celestia-creative-evolution
@@ -14,8 +14,6 @@ placeholder: false
 localPreview: false
 relatedProjects: [celestia-zh]
 ---
-
-## 2026 年 12 月 1 日 · 从星空到私人记忆
 
 今天将星空、情绪记录与占星主题体验整理为独立构思。它不必只是一个提供占卜结果的网站，而可以成为一个私人星图：愿望、日记和记忆以星星的形式留下，逐渐形成属于自己的空间。
 

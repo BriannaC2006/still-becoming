@@ -1,5 +1,5 @@
 ---
-title: "创作构思的进一步发展"
+title: "随现实时间变化的生态系统"
 description: "原有项目档案中的创作记录"
 lang: zh
 slug: terrarium-creative-evolution
@@ -14,8 +14,6 @@ placeholder: false
 localPreview: false
 relatedProjects: [terrarium-zh]
 ---
-
-## 2026 年 12 月 1 日 · 独立游戏构思
 
 今天在整理数字艺术方向时，将养鱼与微型生态的灵感保留为独立项目。它与 Elsewhere 的区别在于，空间不仅供欣赏，还会随现实时间变化，玩家可以通过购买鱼类、种植水草和布置鱼缸参与生态系统的形成。
 
