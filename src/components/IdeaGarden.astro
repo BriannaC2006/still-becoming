@@ -7,21 +7,43 @@ const {ideas,lang}=Astro.props;
 const en=lang==='en';
 const ordered=[...ideas].sort((a,b)=>a.data.order-b.data.order||a.id.localeCompare(b.id));
 const categories=ideaCategories.filter(c=>ordered.some(i=>i.data.categories.some(id=>id===c.id)));
-const groups=categories.map(c=>({...c,ideas:ordered.filter(i=>i.data.categories.some(id=>id===c.id))}));
-const projectSlugs:Record<string,string>={'floating-notes':'floatingnote','ddl':'ddl-planner','sat':'sat-grammar'};
+const palette=['#e9d9f3','#dcebdc','#f5e0d5','#dce9f4','#f4eacb'];
+const nodes=ordered.map((idea,i)=>{
+ const category=Math.max(0,categories.findIndex(c=>idea.data.categories.includes(c.id)));
+ const ring=Math.floor(i/8);
+ const angle=(i%8)*Math.PI/4+ring*.39-.8;
+ const radius=ring?39:23;
+ return {idea,x:50+Math.cos(angle)*radius,y:50+Math.sin(angle)*radius,color:palette[category%palette.length],delay:-(i%7)*.8};
+});
+const projectSlugs:Record<string,string>={'floating-notes':'floatingnote','ddl':'ddl-planner','sat':'sat-grammar','art-digital-space':'elsewhere','painting-virtual-space':'elsewhere','asmr-sleep-visual':'elsewhere','music-audio-interaction':'reverie','fishkeeping':'terrarium','divination':'celestia'};
 ---
 <section class="idea-garden" data-idea-map>
 <header class="garden-heading"><div><p class="eyebrow">IDEA GARDEN</p><h2>{en?'A map of possibilities.':'灵感地图。'}</h2></div><p>{en?'Follow the connections between ideas.':'让不同的念头彼此连接。'}</p></header>
 <div class="map-tools"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="1" aria-label="Zoom in">＋</button><button type="button" data-reset>{en?'Reset':'重置'}</button></div>
 <div class="map-scroll"><div class="map-stage">
-{groups.map(group=><section class="map-branch"><h3>{en?group.en:group.zh}</h3><div class="map-leaves">{group.ideas.map(idea=><a class="map-node" data-idea={idea.data.slug} href={routeFor(idea.data.lang,'lab',idea.data.slug)}>{idea.data.title}</a>)}</div></section>)}
+<svg class="garden-threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{nodes.map(n=><path d={`M50 50 Q ${n.x} 50 ${n.x} ${n.y}`} fill="none" stroke={n.color} stroke-width=".28" stroke-dasharray=".7 1.1"/>)}</svg>
+<div class="garden-heart"><span>✳</span><strong>{en?'Ideas':'灵感'}</strong><small>{en?'Let them grow':'自由生长'}</small></div>
+{nodes.map(n=><div class="bubble-position" style={`--x:${n.x}%;--y:${n.y}%;--bubble:${n.color};--delay:${n.delay}s`}><a class="map-node" data-idea={n.idea.data.slug} href={routeFor(n.idea.data.lang,'lab',n.idea.data.slug)}>{n.idea.data.title}</a></div>)}
 </div></div>
 <div class="map-detail" aria-live="polite" hidden data-map-detail>
 {ordered.map(idea=><article hidden data-idea-detail={idea.data.slug}><h3>{idea.data.title}</h3><p>{idea.data.description}</p><a href={routeFor(idea.data.lang,'lab',idea.data.slug)}>{en?'Open idea':'打开灵感笔记'}</a>{projectSlugs[idea.data.slug]&&<a href={routeFor(lang,'projects',projectSlugs[idea.data.slug])}>{en?'View project':'查看项目'}</a>}{['painting-virtual-space','art-digital-space'].includes(idea.data.slug)&&<button type="button" data-related={idea.data.slug==='painting-virtual-space'?'art-digital-space':'painting-virtual-space'}>{en?'Explore connected art idea':'查看相连的艺术空间灵感'}</button>}</article>)}
 </div>
 </section>
 <style>
-.map-tools{display:flex;gap:.5rem;margin:1rem 0}.map-tools button,.map-detail button{border:1px solid #a9a49b;border-radius:8px;padding:.35rem .8rem;background:transparent;color:inherit;cursor:pointer}.map-scroll{overflow:auto;border:1px solid #d9d4cc;border-radius:18px;padding:1.5rem;background:rgba(150,145,130,.035)}.map-stage{display:grid;gap:1.4rem;min-width:650px;transform-origin:top left}.map-branch{display:grid;grid-template-columns:210px 1fr;align-items:center;gap:2rem}.map-branch h3{font-size:1rem;border-radius:14px;padding:1rem;background:#e8e4ed;color:#393343;text-align:center;position:relative}.map-branch h3:after{content:'';position:absolute;left:100%;top:50%;width:2rem;border-top:1px solid #aaa39c}.map-leaves{display:flex;flex-wrap:wrap;gap:.65rem;border-left:1px solid #aaa39c;padding:1rem}.map-node{border:1px solid #c7c1b8;border-radius:999px;padding:.55rem .9rem;text-decoration:none;color:inherit;background:var(--paper,transparent)}.map-node:hover,.map-node[aria-current=true]{outline:2px solid #9b89ae}.map-detail{padding:1.2rem;margin-top:1rem;border:1px solid #d9d4cc;border-radius:14px}.map-detail a,.map-detail button{display:inline-block;margin-right:1rem;margin-top:.5rem}.map-detail a{text-decoration:underline}
+.map-tools{display:flex;gap:.5rem;margin:1rem 0;justify-content:flex-end}.map-tools button,.map-detail button{border:1px solid #b9aec2;border-radius:999px;padding:.35rem .8rem;background:transparent;color:inherit;cursor:pointer}
+.map-scroll{overflow:auto;border-radius:28px;background:radial-gradient(ellipse at 50% 50%,#eee5f350,transparent 65%),radial-gradient(circle,#a69bb333 1px,transparent 1px);background-size:auto,24px 24px;border:1px solid #b9aec244}
+.map-stage{position:relative;min-width:900px;height:740px;transform-origin:top left;isolation:isolate}
+.garden-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.garden-heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;display:grid;align-content:center;justify-items:center;background:#e8d9ed;color:#51405c;box-shadow:0 0 45px #c8acd955;gap:.2rem}
+.garden-heart span{font-size:1.5rem}.garden-heart small{font-size:.72rem}
+.bubble-position{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:1}
+.bubble-position:hover,.bubble-position:focus-within{z-index:3}
+.map-node{display:grid;place-items:center;text-align:center;width:clamp(105px,12vw,145px);min-height:80px;padding:.8rem;border-radius:48% 52% 50% 50% / 55% 45% 55% 45%;background:var(--bubble);color:#413b49;text-decoration:none;font-size:.9rem;line-height:1.35;box-shadow:0 8px 24px #66547615,inset 0 1px 0 #ffffffaa;animation:float 5s ease-in-out infinite;animation-delay:var(--delay);transition:scale .22s cubic-bezier(.2,1.6,.4,1),box-shadow .2s}
+.map-node:hover,.map-node:focus-visible,.map-node[aria-current=true]{scale:1.14;box-shadow:0 12px 30px #66547630;outline:2px solid #9b89ae;animation-play-state:paused}
+@keyframes float{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+.map-detail{padding:1.4rem;margin-top:1rem;border:1px solid #d9d4cc;border-radius:22px;animation:pop .22s ease-out}.map-detail a,.map-detail button{display:inline-block;margin-right:1rem;margin-top:.5rem}.map-detail a{text-decoration:underline}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.map-node,.map-detail{animation:none;transition:none}}
 </style>
 <script>
 const root=document.querySelector<HTMLElement>('[data-idea-map]');
