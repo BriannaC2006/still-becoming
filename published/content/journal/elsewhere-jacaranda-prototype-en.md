@@ -1,6 +1,6 @@
 ---
 title: "First prototype: Sydney jacaranda corner"
-description: "A creative record from Elsewhere"
+description: "First Three.js miniature experiment: an explorable Sydney jacaranda street corner."
 lang: en
 slug: elsewhere-jacaranda-prototype
 translationKey: elsewhere-jacaranda-prototype
