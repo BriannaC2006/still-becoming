@@ -6,6 +6,7 @@ slug: behind-the-game-editorial
 translationKey: behind-the-game-editorial
 date: '2026-12-02'
 occurred: '2026-12-02'
+sequence: 10
 format: devlog
 category: building
 draft: false
