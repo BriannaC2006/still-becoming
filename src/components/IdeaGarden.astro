@@ -9,7 +9,7 @@ const ordered=[...ideas].sort((a,b)=>a.data.order-b.data.order||a.id.localeCompa
 const categories=ideaCategories.filter(c=>ordered.some(i=>i.data.categories.some(id=>id===c.id)));
 const palette=['#e9d9f3','#dcebdc','#f5e0d5','#dce9f4','#f4eacb'];
 const nodes=ordered.map((idea,i)=>{
- const category=Math.max(0,categories.findIndex(c=>idea.data.categories.includes(c.id)));
+ const category=Math.max(0,categories.findIndex(c=>idea.data.categories.some(id=>id===c.id)));
  const ring=Math.floor(i/8);
  const angle=(i%8)*Math.PI/4+ring*.39-.8;
  const radius=ring?39:23;
