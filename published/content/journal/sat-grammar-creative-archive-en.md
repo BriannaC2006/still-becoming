@@ -14,8 +14,6 @@ localPreview: false
 relatedProjects: [sat-grammar-en]
 ---
 
-## Where the story began
-
 This project brings SAT grammar rules, examples and common mistakes together in a browsable resource.
 
 The site includes a chapter index, keyword search, explanations, correct and incorrect examples, common traps and interactive exercises.
