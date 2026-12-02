@@ -12,6 +12,12 @@ started: '2026-09-08'
 status: resting
 tone: sage
 tags: ["学习"]
+screenshots:
+  - src: /media/projects/ddl-planner/screenshot.png
+    alt: "DDL Planner 首页，包含课程导航、下一项作业、截止日期、任务进度与每周工作量图表。"
+    width: 2048
+    height: 1117
+    caption: "DDL Planner 首页：下一项作业与每周工作量。"
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/ddl-planner

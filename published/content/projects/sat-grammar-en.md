@@ -12,6 +12,12 @@ started: '2026-06-29'
 status: resting
 tone: sage
 tags: ["Learning"]
+screenshots:
+  - src: /media/projects/sat-grammar/screenshot.png
+    alt: "SAT Grammar bilingual reference with keyword search, a teaching contents sidebar, course overview and teaching flow."
+    width: 2048
+    height: 1114
+    caption: "SAT Grammar course overview and teaching flow."
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/sat-grammar

@@ -12,6 +12,12 @@ started: '2026-06-29'
 status: resting
 tone: sage
 tags: ["学习"]
+screenshots:
+  - src: /media/projects/sat-grammar/screenshot.png
+    alt: "SAT Grammar 双语语法讲义界面，包含关键词搜索、教学目录、课程总览与教学流程。"
+    width: 2048
+    height: 1114
+    caption: "SAT Grammar 课程总览与教学流程。"
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/sat-grammar

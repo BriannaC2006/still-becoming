@@ -12,6 +12,12 @@ started: '2026-09-08'
 status: resting
 tone: sage
 tags: ["Learning"]
+screenshots:
+  - src: /media/projects/ddl-planner/screenshot.png
+    alt: "DDL Planner home screen with course navigation, the next assignment, deadlines, task progress and a weekly workload chart."
+    width: 2048
+    height: 1117
+    caption: "DDL Planner home screen: the next assignment and weekly workload."
 links:
   - label: GitHub
     url: https://github.com/BriannaC2006/ddl-planner
