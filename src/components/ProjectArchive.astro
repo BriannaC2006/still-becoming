@@ -24,7 +24,7 @@ const all = await content();
 const logs = postsFor(project,all.journal).filter(p=>p.data.format==='devlog' && p.data.lang===lang).sort((a,b)=>(a.data.occurred||'9999').localeCompare(b.data.occurred||'9999') || Number(!/origin|direction/.test(a.data.slug))-Number(!/origin|direction/.test(b.data.slug)));
 const migrated=['elsewhere','reverie','terrarium','celestia','ddl-planner','shengdong','floatingnote','sat-grammar'].includes(project.data.slug) && logs.length>0;
 const days=[...new Set(logs.map(p=>p.data.occurred||''))];
-const standaloneLogs=new Set(['elsewhere-jacaranda-prototype']);
+const standaloneLogs=new Set(['elsewhere-jacaranda-prototype','elsewhere-cafe-terrace-prototype']);
 const diary=await Promise.all(logs.map(async post=>({post,...await render(post)})));
 ---
 <article class="detail-wrap project-archive">
