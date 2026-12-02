@@ -22,6 +22,7 @@ const purposes:Record<string,[string,string]>={
 const purpose=purposes[project.data.slug]?.[en?1:0];
 const all = await content();
 const logs = postsFor(project,all.journal).filter(p=>p.data.format==='devlog' && p.data.lang===lang).sort((a,b)=>(a.data.occurred||'9999').localeCompare(b.data.occurred||'9999') || Number(!/origin|direction/.test(a.data.slug))-Number(!/origin|direction/.test(b.data.slug)));
+const migrated=['elsewhere','reverie','terrarium','celestia','ddl-planner','shengdong','floatingnote','sat-grammar'].includes(project.data.slug) && logs.length>0;
 const days=[...new Set(logs.map(p=>p.data.occurred||''))];
 const diary=await Promise.all(logs.map(async post=>({post,...await render(post)})));
 ---
@@ -32,7 +33,7 @@ const diary=await Promise.all(logs.map(async post=>({post,...await render(post)}
   <nav class="project-subnav" aria-label={en?'Project sections':'项目栏目'}><a aria-current={!log?'page':undefined} href={routeFor(lang,'projects',project.data.slug)}>{en?'Overview':'概览'}</a><a aria-current={log?'page':undefined} href={routeFor(lang,'projects',project.data.slug)+'log/'}>{en?'Creative Log':'创作日志'}</a></nav>
   {log ? <>
     {logs.length>0 && <section class="creative-diary" aria-label={en?'Creative diary':'创作日记'}>{days.map(day=><section class="diary-day"><h2 class="diary-date">{day?preciseDateLabel(day,lang):(en?'Undated notes':'未注明日期的记录')}</h2>{diary.filter(item=>(item.post.data.occurred||'')===day).map(({post,Content:EntryContent})=><article class="diary-entry" id={post.data.slug}><h3>{post.data.title}</h3><div class="prose"><EntryContent/></div><a class="text-link diary-permalink" href={routeFor(lang,'journal',post.data.slug)}>{en?'Permanent link':'记录链接'} ↗</a></article>)}</section>)}</section>}
-    {logs.length===0 ? <ProjectStory project={project} lang={lang}><Content/></ProjectStory> : project.data.milestones.length>0 && <section class="creative-log-list" id="project-history"><h2>{en?'Milestones':'重要节点'}</h2>{project.data.milestones.map(node=><div id={`milestone-${node.id}`}><small>{node.date&&preciseDateLabel(node.date,lang)}</small><h3>{node.title}</h3><p>{node.summary}</p></div>)}</section>}
+    {!migrated ? <ProjectStory project={project} lang={lang}><Content/></ProjectStory> : project.data.milestones.length>0 && <section class="creative-log-list" id="project-history"><h2>{en?'Milestones':'重要节点'}</h2>{project.data.milestones.map(node=><div id={`milestone-${node.id}`}><small>{node.date&&preciseDateLabel(node.date,lang)}</small><h3>{node.title}</h3><p>{node.summary}</p></div>)}</section>}
   </> : <>
     <section class="project-overview">
       {purpose && <section><h2>{en?"Inspiration & purpose":"灵感与开发目的"}</h2><p>{purpose}</p></section>}
