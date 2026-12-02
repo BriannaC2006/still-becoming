@@ -10,7 +10,7 @@ const { project, lang, log = false } = Astro.props;
 const en = lang === 'en';
 const { Content } = await render(project);
 const purposes:Record<string,[string,string]>={
- elsewhere:['我以前学过美术，一直希望将沉浸式虚拟空间与艺术科普结合。曾经不太理想的实验让我暂时搁置了这个想法，直到悉尼蓝花楹街角原型的效果超出预期，才重新开始探索名画立体化及其教育价值。','My background in art inspired an interest in combining immersive spaces with art education. After earlier experiments fell short, an unexpectedly successful Sydney jacaranda prototype revived the idea of making paintings explorable and educational.'],
+ elsewhere:['项目源于创作者的美术学习经历及对沉浸式艺术教育的长期探索。以悉尼蓝花楹街角的三维原型实验为契机，进一步研究绘画的空间化表达与艺术知识的融合，拓展传统平面艺术的欣赏和学习方式。','The project draws on the creator’s background in art and longstanding interest in immersive art education. The Sydney jacaranda prototype renewed an exploration of spatial interpretations of paintings and their educational potential, extending conventional approaches to art appreciation and learning.'],
  reverie:['让访客不只是观看数字艺术，也能通过互动参与创作。','Let visitors participate in creating digital art rather than merely viewing it.'],
  terrarium:['探索一个可以慢慢培育、观察的微型生态世界。','Explore a miniature ecosystem that can be nurtured and observed over time.'],
  celestia:['以私人星空承载记忆与情感，而不是进行科学预测。','Use a personal star map to hold memories and emotions rather than make scientific predictions.'],

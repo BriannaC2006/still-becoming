@@ -1,6 +1,6 @@
 ---
 title: "Elsewhere · Virtual Art Spaces"
-description: "Elsewhere is an immersive digital art project that transforms paintings, miniature real-world landscapes, and worlds inspired by poetry, literature and music into explorable 3D scenes, with an educational art component under exploration."
+description: "Elsewhere is a digital art project centered on interactive 3D environments, encompassing spatial interpretations of paintings, miniature real-world landscapes, and worlds inspired by literature, music and original imagination. It aims to integrate art appreciation, education and immersive experiences."
 lang: en
 slug: elsewhere
 translationKey: elsewhere
