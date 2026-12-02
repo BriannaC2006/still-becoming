@@ -21,10 +21,6 @@ Repeated weekly readings, problem sets and labs should not require manual re-ent
 
 Another decision was complete Chinese and English interface switching with a remembered language preference. User-entered course and assignment names would not be automatically translated; internal status and priority values would remain language-independent. These were design requirements, with actual implementation scope determined by the live website.
 
-## The work today
-
 The planner includes courses, tasks, a calendar, progress, recurring assignments and bilingual controls. The dashboard screenshot shows the next assignment and weekly workload. Data remains in the same browser on the same device; cross-device synchronization is not supported.
-
-## The story continues
 
 The central goal remains reducing confusion when assignments pile up, so planning supports studying rather than becoming another burden. Better task recommendations and workload forecasts remain possible directions, without adding complexity merely for the sake of more features.
