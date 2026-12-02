@@ -10,6 +10,7 @@ const { project, lang, log = false } = Astro.props;
 const en = lang === 'en';
 const { Content } = await render(project);
 const purposes:Record<string,[string,string]>={
+ 'behind-the-game':['通过游戏艺术、设计与文化分析拓展游戏内容的阅读深度，并以结构化测评提供具有参考价值的玩家体验记录。','Explore the artistic, design and cultural dimensions of games while offering structured reviews grounded in player experience.'],
  elsewhere:['项目源于创作者的美术学习经历及对沉浸式艺术教育的长期探索。以悉尼蓝花楹街角的三维原型实验为契机，进一步研究绘画的空间化表达与艺术知识的融合，拓展传统平面艺术的欣赏和学习方式。','The project draws on the creator’s background in art and longstanding interest in immersive art education. The Sydney jacaranda prototype renewed an exploration of spatial interpretations of paintings and their educational potential, extending conventional approaches to art appreciation and learning.'],
  reverie:['让访客不只是观看数字艺术，也能通过互动参与创作。','Let visitors participate in creating digital art rather than merely viewing it.'],
  terrarium:['探索一个可以慢慢培育、观察的微型生态世界。','Explore a miniature ecosystem that can be nurtured and observed over time.'],
@@ -24,7 +25,7 @@ const all = await content();
 const elsewhereOrder = ['elsewhere-creative-direction','elsewhere-dream-archive','elsewhere-jacaranda-prototype','elsewhere-cafe-terrace-prototype'];
 const diaryOrder = (slug:string) => elsewhereOrder.includes(slug) ? elsewhereOrder.indexOf(slug) : 999;
 const logs = postsFor(project,all.journal).filter(p=>p.data.format==='devlog' && p.data.lang===lang).sort((a,b)=>(a.data.occurred||'9999').localeCompare(b.data.occurred||'9999') || (project.data.slug==='elsewhere' ? diaryOrder(a.data.slug)-diaryOrder(b.data.slug) : 0) || Number(!/origin|direction/.test(a.data.slug))-Number(!/origin|direction/.test(b.data.slug)));
-const migrated=['elsewhere','reverie','terrarium','celestia','ddl-planner','shengdong','floatingnote','sat-grammar'].includes(project.data.slug) && logs.length>0;
+const migrated=['behind-the-game','elsewhere','reverie','terrarium','celestia','ddl-planner','shengdong','floatingnote','sat-grammar'].includes(project.data.slug) && logs.length>0;
 const days=[...new Set(logs.map(p=>p.data.occurred||''))];
 const standaloneLogs=new Set(['elsewhere-jacaranda-prototype','elsewhere-cafe-terrace-prototype']);
 const diary=await Promise.all(logs.map(async post=>({post,...await render(post)})));
