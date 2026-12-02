@@ -15,8 +15,18 @@ localPreview: false
 relatedProjects: [elsewhere-en]
 ---
 
+import { withBase } from '../../../src/lib/site';
+
 After the Sydney jacaranda result exceeded my expectations, I wondered whether similar prompts could be applied to paintings. I asked ChatGPT to use the earlier Three.js street-corner prompt as a reference and, with my guidance, explore how a flat painting could become an interactive three-dimensional art space. I chose Van Gogh’s Café Terrace at Night for the experiment.
 
 Rather than relying solely on a real street scene, the prototype explored translating the yellow café terrace, deep blue night sky, street and lighting relationships into three dimensions. The result encouraged me to consider adding explanations of the painting’s background and art knowledge to combine exploration with education.
 
 This experiment became a starting point for further ideas about Art Within and the other Elsewhere collections.
+
+## Explore the prototype
+
+Drag to rotate, scroll to zoom, and explore the lighting modes, painting view and automatic rotation.
+
+<iframe src={withBase('/experiments/cafe-terrace.html')} title="Interactive Café Terrace at Night prototype" width="100%" height="720" loading="lazy" sandbox="allow-scripts" allow="fullscreen" allowfullscreen style="display: block; width: 100%; height: 720px; border: 0;"></iframe>
+
+<a href={withBase('/experiments/cafe-terrace.html')} target="_blank" rel="noopener noreferrer">Open the prototype in its own window</a>

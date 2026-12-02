@@ -15,8 +15,18 @@ localPreview: false
 relatedProjects: [elsewhere-zh]
 ---
 
+import { withBase } from '../../../src/lib/site';
+
 悉尼蓝花楹街角的生成效果超出预期后，我开始思考类似的提示词能否用于名画。我让 ChatGPT 参考此前的 Three.js 街角提示词，在我的引导下探索如何将平面画作转化为立体、可交互的艺术空间，并选择梵高的《夜间露天咖啡座》（Café Terrace at Night）进行实验。
 
 这次生成不再以现实街景为唯一参照，而是尝试将原画中的黄色咖啡座、深蓝夜空、街道与光影关系转化为三维场景。生成的原型让我进一步思考，能否在空间体验中加入画作背景、艺术知识及相关说明，使作品欣赏与科普相结合。
 
 这次实验也成为继续构思 Art Within 与 Elsewhere 其他系列的契机。
+
+## 体验原型
+
+拖动旋转、滚动缩放，也可以切换光照、原画视角和自动旋转。
+
+<iframe src={withBase('/experiments/cafe-terrace.html')} title="夜间露天咖啡座交互原型" width="100%" height="720" loading="lazy" sandbox="allow-scripts" allow="fullscreen" allowfullscreen style="display: block; width: 100%; height: 720px; border: 0;"></iframe>
+
+<a href={withBase('/experiments/cafe-terrace.html')} target="_blank" rel="noopener noreferrer">单独打开原型</a>
