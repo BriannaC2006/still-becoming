@@ -1,5 +1,5 @@
 ---
-title: "Project origins and development"
+title: "SAT grammar reference and web exercises"
 description: "Creative writing from the original project archive"
 lang: en
 slug: sat-grammar-creative-archive
@@ -17,7 +17,5 @@ relatedProjects: [sat-grammar-en]
 ## Where the story began
 
 This project brings SAT grammar rules, examples and common mistakes together in a browsable resource.
-
-## From idea to reality
 
 The site includes a chapter index, keyword search, explanations, correct and incorrect examples, common traps and interactive exercises.
