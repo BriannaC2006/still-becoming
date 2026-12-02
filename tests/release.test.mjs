@@ -58,7 +58,7 @@ test('a real static build keeps private media and records out of routes, timelin
     const verify = spawnSync(process.execPath,[path.join(root,'scripts/verify-build.mjs')],{cwd:root,env,encoding:'utf8'});
     assert.equal(verify.status,0,verify.stdout+'\n'+verify.stderr);
     const timeline = await readFile(path.join(root,'dist/timeline/index.html'),'utf8');
-    const project = await readFile(path.join(root,'dist/projects/release-fixture/index.html'),'utf8');
+    const project = await readFile(path.join(root,'dist/projects/release-fixture/log/index.html'),'utf8');
     const article = await readFile(path.join(root,'dist/journal/release-fixture/index.html'),'utf8');
     const decision = await readFile(path.join(root,'dist/timeline/release-fixture/index.html'),'utf8');
     const rss = await readFile(path.join(root,'dist/rss.xml'),'utf8');
@@ -109,7 +109,7 @@ test('a real static build keeps private media and records out of routes, timelin
     assert.ok(!project.includes('story-prompt'));
     assert.ok(!project.includes('archive-missing'));
     assert.ok(!project.includes('状态待确认'));
-    const english=await readFile(path.join(root,'dist/en/projects/english-fixture/index.html'),'utf8');
+    const english=await readFile(path.join(root,'dist/en/projects/english-fixture/log/index.html'),'utf8');
     assert.match(english,/<strong>verifiable<\/strong>/);
     assert.match(english,/id="story-origin"/);
     assert.match(english,/id="story-present"/);
