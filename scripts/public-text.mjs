@@ -13,7 +13,7 @@ export function assertPublicText(text) {
 
 const publicFields={
   projects:['started','status','featured','order','coverLabel','tone','screenshots','links','stack','relatedPosts','milestones'],
-  journal:['category','format','occurred','origin','basedOn','relatedProjects','showInJournal'],
+  journal:['category','format','occurred','origin','basedOn','relatedProjects','showInJournal','sequence'],
   timeline:['occurred','kind','relatedProjects','relatedPosts'],
   lab:['kind','stage','categories','order','images','references','relatedIdeas','relatedProjects','relatedPosts','demo'],
 };
