@@ -8,7 +8,7 @@ draft: false
 reviewStatus: approved
 placeholder: false
 localPreview: false
-started: '2026-07-01'
+started: '2026-07'
 status: growing
 featured: true
 order: 1
@@ -17,19 +17,19 @@ tags: ["声音教育","Web 开发","AI"]
 stack: [Next.js, FastAPI, PostgreSQL, Supabase]
 milestones:
   - id: field-learning
-    date: '2026-07-01'
+    date: '2026-07'
     title: "中国传媒大学实地学习"
     summary: "了解发声、播音及相关项目。"
   - id: platform-start
-    date: '2026-08-01'
+    date: '2026-08'
     title: "开始打造平台"
     summary: "着手建设声动平台。"
   - id: public-launch
-    date: '2026-11-01'
+    date: '2026-11'
     title: "平台正式上线"
     summary: "经过数月打磨，正式上线平台及三本教程。"
   - id: lab-launch
-    date: '2026-12-01'
+    date: '2026-12'
     title: "声音科普文章栏目上线"
     summary: "上线 VoiceMotion Lab 文章栏目。"
 screenshots:
