@@ -9,6 +9,17 @@ interface Props { project: Project; lang: Lang; translated: boolean; log?: boole
 const { project, lang, log = false } = Astro.props;
 const en = lang === 'en';
 const { Content } = await render(project);
+const purposes:Record<string,[string,string]>={
+ elsewhere:['让名画、现实风景和文字与音乐中的意境成为可以进入、探索和停留的艺术空间。','Turn paintings, real places, and moods from literature and music into worlds to enter, explore, and linger in.'],
+ reverie:['让访客不只是观看数字艺术，也能通过互动参与创作。','Let visitors participate in creating digital art rather than merely viewing it.'],
+ terrarium:['探索一个可以慢慢培育、观察的微型生态世界。','Explore a miniature ecosystem that can be nurtured and observed over time.'],
+ celestia:['以私人星空承载记忆与情感，而不是进行科学预测。','Use a personal star map to hold memories and emotions rather than make scientific predictions.'],
+ 'ddl-planner':['不只记录截止日期，更希望帮助学生判断下一项应该做什么。','Go beyond recording deadlines to help students decide what to work on next.'],
+ shengdong:['将声音知识、课程与录音练习连接起来，帮助学习者观察自己的练习过程。','Connect voice knowledge, courses and recording practice so learners can observe their progress.'],
+ floatingnote:['让随手记录想法更方便，减少在不同窗口之间切换的打断。','Make quick note-taking easier and reduce interruptions from switching windows.'],
+ 'sat-grammar':['整理英语语法知识，帮助学习者更有条理地复习。','Organize English grammar knowledge for more structured review.']
+};
+const purpose=purposes[project.data.slug]?.[en?1:0];
 const all = await content();
 const logs = postsFor(project,all.journal).filter(p=>p.data.format==='devlog' && p.data.lang===lang).sort((a,b)=>(b.data.occurred||'').localeCompare(a.data.occurred||''));
 ---
@@ -22,10 +33,9 @@ const logs = postsFor(project,all.journal).filter(p=>p.data.format==='devlog' &&
     {logs.length===0 ? <ProjectStory project={project} lang={lang}><Content/></ProjectStory> : project.data.milestones.length>0 && <section class="creative-log-list" id="project-history"><h2>{en?'Milestones':'重要节点'}</h2>{project.data.milestones.map(node=><div id={`milestone-${node.id}`}><small>{node.date&&preciseDateLabel(node.date,lang)}</small><h3>{node.title}</h3><p>{node.summary}</p></div>)}</section>}
   </> : <>
     <section class="project-overview">
+      {purpose && <section><h2>{en?"Inspiration & purpose":"灵感与开发目的"}</h2><p>{purpose}</p></section>}
       {project.data.links.length>0 && <div class="overview-links">{project.data.links.map(link=><a class="text-link" href={link.url}>{link.label} ↗</a>)}</div>}
       {project.data.screenshots.length>0 && <div class="screenshot-gallery">{project.data.screenshots.map(image=><figure class="detail-cover"><img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy"/>{image.caption&&<figcaption>{image.caption}</figcaption>}</figure>)}</div>}
-      {project.data.stack.length>0 && <div class="stack-tags">{project.data.stack.map(item=><span>{item}</span>)}</div>}
-      <a class="creative-entry" href={routeFor(lang,'projects',project.data.slug)+'log/'}><strong>{en?'Explore the creative journey':'阅读创作历程'}</strong><span>{en?'Ideas, experiments, decisions and releases':'灵感、实验、思考与发布记录'} →</span></a>
     </section>
     <div class="legacy-anchors" aria-hidden="true">{project.data.milestones.map(node=><span id={`milestone-${node.id}`}/>)}</div>
   </>}
