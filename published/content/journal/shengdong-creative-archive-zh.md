@@ -1,6 +1,6 @@
 ---
-title: "项目起点与发展记录"
-description: "原有项目档案中的创作记录"
+title: "从中传实地学习到声动上线"
+description: "七月实地学习、八月开发、十一月上线及声音科普方向。"
 lang: zh
 slug: shengdong-creative-archive
 translationKey: shengdong-creative-archive
