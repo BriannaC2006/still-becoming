@@ -8,6 +8,7 @@ date: '2026-12-02'
 occurred: '2026-12-02'
 format: devlog
 category: building
+tags: ["Inspiration"]
 draft: false
 reviewStatus: approved
 placeholder: false
