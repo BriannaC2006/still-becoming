@@ -25,6 +25,12 @@ Today, while browsing Douyin, I came across a video of a Sydney jacaranda street
 
 That is where Elsewhere began.
 
+## First painting experiment: Café Terrace at Night
+
+After the unexpectedly successful jacaranda experiment, I asked ChatGPT to explore how similar prompts could be applied to paintings, and tried translating Van Gogh's Café Terrace at Night into a three-dimensional scene.
+
+The experiment explored preserving the painting's colors, brushwork, lighting and atmosphere in a space that could be viewed from different angles. I began considering how art education, including the painting's background, the artist's life, color and composition, could accompany the experience. This led me to explore further possibilities for Elsewhere.
+
 ## Collections
 
 - Art Within: explorable spaces inspired by paintings.
