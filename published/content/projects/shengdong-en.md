@@ -8,7 +8,7 @@ draft: false
 reviewStatus: approved
 placeholder: false
 localPreview: false
-started: '2026-07-01'
+started: '2026-07'
 status: growing
 featured: true
 order: 1
@@ -17,19 +17,19 @@ tags: ["Voice education","Web development","AI"]
 stack: [Next.js, FastAPI, PostgreSQL, Supabase]
 milestones:
   - id: field-learning
-    date: '2026-07-01'
+    date: '2026-07'
     title: "Learning at Communication University of China"
     summary: "Explored voice production, broadcasting, and related projects."
   - id: platform-start
-    date: '2026-08-01'
+    date: '2026-08'
     title: "Platform development begins"
     summary: "Began building Shengdong."
   - id: public-launch
-    date: '2026-11-01'
+    date: '2026-11'
     title: "Public launch"
     summary: "Launched the platform and three tutorials after months of refinement."
   - id: lab-launch
-    date: '2026-12-01'
+    date: '2026-12'
     title: "Voice science article section launches"
     summary: "Launched the VoiceMotion Lab article section."
 screenshots:
