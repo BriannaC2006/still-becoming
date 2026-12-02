@@ -2,14 +2,14 @@
 import { routeFor, categoryLabel, type Lang } from '../lib/site';
 import { preciseDateLabel } from '../lib/dates.mjs';
 import { readingTime, type Post } from '../lib/content';
-interface Props { post: Post; lang: Lang }
-const { post, lang } = Astro.props;
+interface Props { post: Post; lang: Lang; projects?: string[] }
+const { post, lang, projects=[] } = Astro.props;
 const log=post.data.format==='devlog';
-const when=log?post.data.occurred:post.data.date;
+const when=post.data.occurred||post.data.date;
 ---
 <article class="post-row" data-entry data-format={log?'devlog':'journal'} data-category={post.data.category} data-tags={JSON.stringify(post.data.tags)}>
   <div class="post-when">{when && <time datetime={typeof when==='string'?when:when.toISOString().slice(0,10)}>{preciseDateLabel(when,lang)}</time>}</div>
-  <div class="post-main"><div class="post-overline"><span>{log ? lang==='zh'?'开发日志 · Dev Log':'Dev Log' : lang==='zh'?'个人手记 · Journal':'Journal'}</span><span>{categoryLabel(post.data.category, lang)}</span></div>
+  <div class="post-main"><div class="post-overline"><span>{categoryLabel(post.data.category, lang)}</span>{projects.map(project=><span>{project}</span>)}</div>
     <h3><a href={routeFor(lang, 'journal', post.data.slug)}>{post.data.title}</a></h3>
     <p>{post.data.description}</p>
     <div class="post-tags">{post.data.tags.map(tag => <a href={`${routeFor(lang, 'journal')}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>)}</div>
