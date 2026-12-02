@@ -1,10 +1,11 @@
 ---
 title: "SAT 语法知识整理与网页练习"
-description: "原有项目档案中的创作记录"
+description: "SAT 语法讲义的创作起点与知识整理目的。"
 lang: zh
 slug: sat-grammar-creative-archive
 translationKey: sat-grammar-creative-archive
 date: '2026-12-02'
+occurred: '2026-06-29'
 format: devlog
 category: building
 draft: false
