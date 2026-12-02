@@ -8,7 +8,21 @@ draft: false
 reviewStatus: approved
 placeholder: false
 localPreview: false
+started: '2026-07-08'
 status: growing
+milestones:
+  - id: xiaohongshu
+    date: '2026-07-17'
+    title: "Xiaohongshu game content transition"
+    summary: "Beginning My Game Archive."
+  - id: editorial-direction
+    date: '2026-11'
+    title: "Expansion into game culture research"
+    summary: "In late November, expanded beyond six individual reviews into art, design and culture."
+  - id: public-repository
+    date: '2026-11-29'
+    title: "Public release repository established"
+    summary: "Behind the Game"
 tone: sage
 tags: ["Indie games","Game culture","Editorial"]
 links:
