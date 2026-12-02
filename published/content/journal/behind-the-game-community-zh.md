@@ -6,6 +6,7 @@ slug: behind-the-game-community
 translationKey: behind-the-game-community
 date: '2026-12-02'
 occurred: '2026-12-02'
+sequence: 20
 format: devlog
 category: building
 draft: false
