@@ -1,6 +1,6 @@
 ---
 title: "第一次原型：悉尼蓝花楹街角"
-description: "Elsewhere 的创作记录"
+description: "第一次 Three.js 微缩景观实验：将悉尼蓝花楹街角变成可旋转、缩放的艺术空间。"
 lang: zh
 slug: elsewhere-jacaranda-prototype
 translationKey: elsewhere-jacaranda-prototype
