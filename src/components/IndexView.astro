@@ -2,8 +2,6 @@
 import IdeaGarden from './IdeaGarden.astro';
 import ProjectCard from './ProjectCard.astro';
 import PostRow from './PostRow.astro';
-import ReadingDemo from './ReadingDemo.astro';
-import ConnectionsDemo from './ConnectionsDemo.astro';
 import { routeFor, statusLabel, categoryLabel, type Lang } from '../lib/site';
 import { content, inLanguage } from '../lib/content';
 interface Props { lang: Lang; section: 'projects' | 'journal' | 'lab' }
@@ -15,12 +13,12 @@ const projects = [...(localizedProjects.length ? localizedProjects : all.project
 const posts = inLanguage(all.journal, lang).filter(post=>post.data.format!=='devlog');
 const experiments = inLanguage(all.lab, lang).filter(entry=>entry.data.kind!=='idea');
 const localizedIdeas=inLanguage(all.lab,lang).filter(entry=>entry.data.kind==='idea');
-const ideas=localizedIdeas.length?localizedIdeas:all.lab.filter(entry=>entry.data.kind==='idea');
+const ideas=[...(localizedIdeas.length?localizedIdeas:all.lab.filter(entry=>entry.data.kind==='idea')), ...experiments];
 const tags = [...new Set(posts.flatMap(post => post.data.tags))].sort();
 const headings = {
   projects: { eyebrow: 'PROJECTS & POSSIBILITIES', title: en ? 'Things taking shape.' : '让想法，有了形状。', description: en ? 'A shelf for things being built, questions being explored, and the process in between. Every project has a story beyond its finished screen.' : '一些正在构建的事物，一些值得探索的问题。这里收藏完成品，也留住它们慢慢成形的过程。' },
   journal: { eyebrow: 'THE OPEN NOTEBOOK', title: en ? 'Notes along the way.' : '一路走来，一些记录。', description: en ? 'Thoughts, feelings, and little moments from life and making things. Not everything needs an answer or a conclusion.' : '记录一些想法、感受，以及生活和创作中值得留下的片段。不一定有答案，也不一定有结论。' },
-  lab: { eyebrow: 'SMALL EXPERIMENTS, OPEN QUESTIONS', title: en ? 'Permission to be curious.' : '给好奇心，一点自由。', description: en ? 'Tiny prototypes, playful explorations, and thoughts that are still finding their shape. A place to try something before knowing where it leads.' : '小型实验、创意原型和尚未成熟的念头。不必先知道答案，可以从「试试看」开始。' },
+  lab: { eyebrow: 'IDEA GARDEN', title: en ? 'Let ideas float.' : '让灵感，自由生长。', description: en ? 'A floating map of thoughts, curiosities and possibilities.' : '一些突然冒出来的念头，一些尚未成形的可能。随意探索，让灵感彼此连接。' },
 };
 const heading = headings[section];
 ---
@@ -47,11 +45,7 @@ const heading = headings[section];
   {section === 'lab' && <>
     {en && ideas.length>0 && !localizedIdeas.length && <p class="translation-notice">The idea names are kept in their original language. Links open the original notebooks.</p>}
     <IdeaGarden ideas={ideas} lang={lang}/>
-    {experiments.length>0 && <h2 class="lab-experiments-heading">{en?'Experiments & prototypes':'实验与原型'}</h2>}
-    <div class="lab-grid">{experiments.map(entry => <article class="lab-item"><div class="flex items-center justify-between"><span class="eyebrow">{entry.data.tags.join(' / ')}</span><span class="status">{statusLabel(entry.data.stage, lang)}</span></div><h2><a href={routeFor(lang, 'lab', entry.data.slug)}>{entry.data.title}</a></h2><p>{entry.data.description}</p>{entry.data.placeholder && <span class="sample-label">{en ? 'Sample experiment · not a personal research claim' : '示例实验 · 不代表真实研究成果'}</span>}
-      {entry.data.demo === 'type' && <ReadingDemo lang={lang}/>}{entry.data.demo === 'connections' && <ConnectionsDemo lang={lang}/>}
-      <a class="text-link" href={routeFor(lang, 'lab', entry.data.slug)}>{en ? 'Open the experiment notes' : '打开实验笔记'}</a>
-    </article>)}</div>
+
   </>}
 </div>
 <script>
