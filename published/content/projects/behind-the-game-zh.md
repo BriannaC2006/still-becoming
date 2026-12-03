@@ -25,6 +25,12 @@ milestones:
     summary: "Behind the Game"
 tone: sage
 tags: ["独立游戏","游戏文化","内容创作"]
+screenshots:
+  - src: /media/projects/behind-the-game/screenshot.png
+    alt: "Behind the Game 首页，展示《纪念碑谷》封面故事与《机械迷城》深度探索文章。"
+    width: 3006
+    height: 1634
+    caption: "Behind the Game 首页：封面故事与深度探索。"
 links:
   - label: "访问网站"
     url: https://briannac2006.github.io/behind-the-game-site/

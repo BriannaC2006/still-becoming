@@ -25,6 +25,12 @@ milestones:
     summary: "Behind the Game"
 tone: sage
 tags: ["Indie games","Game culture","Editorial"]
+screenshots:
+  - src: /media/projects/behind-the-game/screenshot.png
+    alt: "Behind the Game homepage featuring a Monument Valley cover story and an in-depth article on Machinarium."
+    width: 3006
+    height: 1634
+    caption: "Behind the Game homepage: cover story and in-depth features."
 links:
   - label: "Visit website"
     url: https://briannac2006.github.io/behind-the-game-site/
