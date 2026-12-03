@@ -15,7 +15,7 @@ const nodes=ordered.map((idea,i)=>{
  const radius=ring?39:23;
  return {idea,x:50+Math.cos(angle)*radius,y:50+Math.sin(angle)*radius,color:palette[category%palette.length],delay:-(i%7)*.8};
 });
-const projectSlugs:Record<string,string>={'floating-notes':'floatingnote','ddl':'ddl-planner','sat':'sat-grammar','art-digital-space':'elsewhere','painting-virtual-space':'elsewhere','asmr-sleep-visual':'elsewhere','music-audio-interaction':'reverie','fishkeeping':'terrarium','divination':'celestia'};
+const projectSlugs:Record<string,string>={'floating-notes':'floatingnote','ddl':'ddl-planner','sat':'sat-grammar','art-digital-space':'elsewhere','painting-virtual-space':'elsewhere','asmr-sleep-visual':'elsewhere'};
 ---
 <section class="idea-garden" data-idea-map>
 <header class="garden-heading"><div><p class="eyebrow">IDEA GARDEN</p><h2>{en?'A map of possibilities.':'灵感地图。'}</h2></div><p>{en?'Follow the connections between ideas.':'让不同的念头彼此连接。'}</p></header>
