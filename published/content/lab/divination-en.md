@@ -28,3 +28,10 @@ Keep as an independent concept, potentially beginning with an interactive person
 Today the ideas around stars, emotional journaling and astrology became an independent concept. Rather than simply offering divination results, it could become a personal star map where wishes, memories and journal entries accumulate as stars.
 
 Moon phases, constellations, tarot and astrology can provide symbolic language for emotional expression and self-exploration, rather than claims of prediction. Celestia remains a working title; interactions and journaling mechanisms are undecided. An interactive personal star map could be a future starting point.
+
+
+## Recording wishes and memories through stars
+
+Today the ideas around stars, emotional journaling and astrology became an independent concept. Rather than simply offering divination results, it could become a personal star map where wishes, memories and journal entries accumulate as stars.
+
+Moon phases, constellations, tarot and astrology can provide symbolic language for emotional expression and self-exploration, rather than claims of prediction. Celestia remains a working title; interactions and journaling mechanisms are undecided. An interactive personal star map could be a future starting point.
