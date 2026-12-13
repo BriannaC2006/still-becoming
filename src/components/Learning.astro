@@ -1,0 +1,34 @@
+---
+import type { Lang } from '../lib/site';
+import directory from '../../published/learning.md?raw';
+const {lang} = Astro.props as {lang: Lang};
+const en = lang === 'en';
+const categories = [['skills','Skills','技能路线'],['courses','Courses','网课'],['practice','Practice','实践项目'],['certificates','Certificates','证书'],['hackathons','Hackathons','黑客松'],['competitions','Competitions','竞赛']];
+const statuses = [['planned','Planned','计划中'],['learning','Learning','学习中'],['completed','Completed','已完成'],['paused','Paused','暂缓'],['resource','Resource','学习资源']];
+const rows = directory.split('\n').filter(line=>line.startsWith('|')).slice(2).map(line=>line.split('|').slice(1,-1).map(cell=>cell.trim()));
+---
+<div class="wrap page-content learning-studio">
+<header class="page-header"><p class="eyebrow">LEARNING STUDIO</p><h1>{en?'Always a little more to learn.':'持续学习，慢慢成为。'}</h1><p>{en?'A living notebook for skills, courses, practice, certificates and challenges.':'记录学习方向、课程资源、实践成果与新的挑战。'}</p></header>
+<div class="filters"><label>{en?'Category':'分类'} <select data-learning-category><option value="all">{en?'All':'全部'}</option>{categories.map(([id,e,z])=><option value={id}>{en?e:z}</option>)}</select></label><label>{en?'Status':'状态'} <select data-learning-status><option value="all">{en?'All':'全部'}</option>{statuses.map(([id,e,z])=><option value={id}>{en?e:z}</option>)}</select></label></div>
+<p class="results-note" data-learning-count aria-live="polite"></p>
+{categories.map(([id,e,z])=><section class="learning-group" data-learning-group><h2>{en?e:z}</h2><div class="learning-list">{rows.filter(r=>r[0]===id).map(r=><article class="learning-entry" data-learning-entry data-category={r[0]} data-status={r[1]}><div><p class="eyebrow">{statuses.find(s=>s[0]===r[1])?.[en?1:2]}</p><h3>{r[en?2:3]}</h3><p>{r[en?4:5]}</p></div>{r[6] && <a class="text-link" href={r[6]}>{en?'Explore resource':'查看资源'}</a>}</article>)}</div></section>)}
+<p class="empty-state" data-learning-empty hidden>{en?'No entries match these filters.':'没有符合筛选条件的记录。'}</p>
+<p class="editorial-note">{en?'Resources are suggestions, not claims of enrollment or earned credentials.':'资源仅为学习渠道，不代表已报名或已获得证书。'}</p>
+</div>
+<script>
+const category=document.querySelector<HTMLSelectElement>('[data-learning-category]');
+const status=document.querySelector<HTMLSelectElement>('[data-learning-status]');
+const entries=Array.from(document.querySelectorAll<HTMLElement>('[data-learning-entry]'));
+const groups=Array.from(document.querySelectorAll<HTMLElement>('[data-learning-group]'));
+function filterLearning(){
+ let count=0;
+ entries.forEach(entry=>{entry.hidden=!(category?.value==='all'||category?.value===entry.dataset.category)||!(status?.value==='all'||status?.value===entry.dataset.status);if(!entry.hidden)count++;});
+ groups.forEach(group=>{group.hidden=!group.querySelector('[data-learning-entry]:not([hidden])');});
+ const empty=document.querySelector<HTMLElement>('[data-learning-empty]');if(empty)empty.hidden=count!==0;
+ const result=document.querySelector<HTMLElement>('[data-learning-count]');if(result)result.textContent=String(count)+(document.documentElement.lang==='en'?' entries':' 条记录');
+}
+category?.addEventListener('change',filterLearning);status?.addEventListener('change',filterLearning);filterLearning();
+</script>
+<style>
+.learning-group{margin:2.5rem 0}.learning-group h2{font-size:1.65rem;margin-bottom:1rem}.learning-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.learning-entry{border:1px solid #b8b5a966;border-radius:8px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}.learning-entry h3{font-size:1.2rem;margin:.35rem 0}.learning-entry p{line-height:1.6}.learning-entry[hidden],.learning-group[hidden]{display:none}.filters label{display:flex;align-items:center;gap:.5rem}.filters select{border:1px solid #b8b5a9;border-radius:4px;padding:.4rem;background:transparent;color:inherit}
+</style>

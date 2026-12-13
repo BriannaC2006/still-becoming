@@ -1,5 +1,5 @@
 export type Lang = 'zh' | 'en';
-export type Section = 'home' | 'projects' | 'journal' | 'timeline' | 'lab' | 'about';
+export type Section = 'home' | 'projects' | 'journal' | 'timeline' | 'lab' | 'learning' | 'about';
 export const site = {
   title: '未完', englishTitle: 'Still Becoming',
   description: '记录个人成长、技术探索、产品开发与创意实验的公开个人空间。',
@@ -7,10 +7,10 @@ export const site = {
   name: null, email: null, github: null,
 };
 export const labels = {
-  zh: { home: '首页', projects: '项目', journal: '手记', timeline: '时间线', lab: '灵感花园', about: '关于' },
-  en: { home: 'Home', projects: 'Projects', journal: 'Journal', timeline: 'Timeline', lab: 'Idea Garden', about: 'About' },
+  zh: { home: '首页', projects: '项目', journal: '手记', timeline: '时间线', lab: '灵感花园', learning: '学习工坊', about: '关于' },
+  en: { home: 'Home', projects: 'Projects', journal: 'Journal', timeline: 'Timeline', lab: 'Idea Garden', learning: 'Learning', about: 'About' },
 };
-export const sections: Section[] = ['home', 'projects', 'journal', 'timeline', 'lab', 'about'];
+export const sections: Section[] = ['home', 'projects', 'journal', 'timeline', 'lab', 'learning', 'about'];
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const withBase = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 export function routeFor(lang: Lang, section: Section = 'home', slug?: string) {
