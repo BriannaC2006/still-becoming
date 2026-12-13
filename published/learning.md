@@ -18,5 +18,4 @@ Public learning directory. Each row is a learning direction, resource or outcome
 | certificates | resource | Coursera | Coursera | Explore professional certificates; verify cost and requirements before enrolling | 探索职业证书，报名之前核实费用与要求 | https://www.coursera.org/ |
 | hackathons | planned | Cloud9 × JetBrains Hackathon | Cloud9 × JetBrains 黑客松 | Potential creative development challenge; verify rules and deadlines | 创意开发挑战，参赛前核实规则与截止日期 | https://cloud9.devpost.com/ |
 | hackathons | resource | Devpost | Devpost | Discover hackathons | 发现黑客松活动 | https://devpost.com/hackathons |
-| competitions | resource | Kaggle Competitions | Kaggle 竞赛 | Practice with real datasets and model evaluation | 真实数据集与模型评估练习 | https://www.kaggle.com/competitions |
 | competitions | resource | DrivenData | DrivenData | Data science challenges | 数据科学挑战 | https://www.drivendata.org/ |
